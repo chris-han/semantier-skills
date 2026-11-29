@@ -22,7 +22,8 @@ def _managed_call(operation, args):
         directory = os.open(get_hermes_home(), os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW)
         try:
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
-                peer.settimeout(115)
+                # Connect includes the daemon startup and the owner's native QR window.
+                peer.settimeout(350 if operation == "connect" else 115)
                 peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
                 peer.sendall(json.dumps([operation, args], ensure_ascii=False).encode() + b"\n")
                 with peer.makefile("rb") as reader:
