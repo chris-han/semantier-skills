@@ -23,7 +23,7 @@ def _managed_call(operation, args):
         try:
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
                 # Connect includes the daemon startup and the owner's native QR window.
-                peer.settimeout(350 if operation == "connect" else 115)
+                peer.settimeout(385 if operation == "connect" else 115)
                 peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
                 peer.sendall(json.dumps([operation, args], ensure_ascii=False).encode() + b"\n")
                 with peer.makefile("rb") as reader:
