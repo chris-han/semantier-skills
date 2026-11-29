@@ -1,6 +1,8 @@
 """Hermes wrappers around the trusted Semantier task connector."""
 
 import json
+import os
+import socket
 
 TOOLS = {
     "connect": ("Check or request the Weixin connection for the assigned task.", {}),
@@ -10,6 +12,27 @@ TOOLS = {
     "send_file": ("Submit delivery of an approved published artifact.", {"artifact_ref": 256}),
     "reconcile": ("Read the outcome of an existing task effect.", {"effect_ref": 256}),
 }
+
+
+def _managed_connect():
+    try:
+        from hermes_constants import get_hermes_home
+
+        directory = os.open(get_hermes_home(), os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+                peer.settimeout(60)
+                peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
+                peer.sendall(b"connect\n")
+                with peer.makefile("rb") as reader:
+                    line = reader.readline(4097)
+                if len(line) > 4096 or not line.endswith(b"\n"):
+                    raise ValueError("Invalid connector response")
+                return json.loads(line)
+        finally:
+            os.close(directory)
+    except (OSError, ValueError):
+        return {"ok": False, "error": "connector_unavailable"}
 
 
 def handler_for(operation, fields):
@@ -23,6 +46,8 @@ def handler_for(operation, fields):
             )
         ):
             return json.dumps({"ok": False, "error": "invalid_arguments"})
+        if operation == "connect" and os.environ.get("SEMANTIER_MANAGED_WEIXIN_CONNECT") == "1":
+            return json.dumps(_managed_connect(), ensure_ascii=False)
         try:
             from agents.weixin_pc_tool_scope import dispatch
         except ImportError:
