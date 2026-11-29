@@ -24,6 +24,10 @@ Each standalone package under `skills/**/` must keep a human-facing `README.md` 
 
 **Distribution boundary:** `marketplace/index.json` is the legacy plugin index, not the signed standalone-skill registry. The proposed Semantier Official endpoint is `https://assets.semantier.cn/skills/v1/catalog.json`; GitHub availability does not establish a signed production release or verified HTTPS endpoint.
 
+## Agent Profile Distributions
+
+- [Knowledge Formation Agent](profiles/knowledge-formation/README.md) — native Hermes profile distribution with GPT-6.2-Sol preference and the quality-first Knowledge Formation skill. Install from a local source checkout using Hermes' profile installer. Profile-type Skill Market installation is not yet supported; this source listing is not a live marketplace release.
+
 ## Plugin Layout
 
 The Feishu meeting coordinator is distributed as one plugin package. The plugin

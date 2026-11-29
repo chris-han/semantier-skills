@@ -1,0 +1,5 @@
+# Initial preference only. Use the installer's existing eligible provider connection.
+# No credentials, account IDs, or fixed tenant bindings are distributed.
+model:
+  provider: openai
+  default: gpt-6.2-sol

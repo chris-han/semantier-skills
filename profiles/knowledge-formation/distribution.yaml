@@ -1,0 +1,10 @@
+name: knowledge-formation
+version: 0.1.0
+description: Quality-first, source-grounded knowledge formation specialist for Semantier.
+author: Semantier
+distribution_owned:
+  - distribution.yaml
+  - config.yaml
+  - SOUL.md
+  - profile.yaml
+  - skills/knowledge-formation
