@@ -14,7 +14,7 @@ TOOLS = {
 }
 
 
-def _managed_connect():
+def _managed_call(operation, args):
     try:
         from hermes_constants import get_hermes_home
 
@@ -23,7 +23,7 @@ def _managed_connect():
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
                 peer.settimeout(115)
                 peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
-                peer.sendall(b"connect\n")
+                peer.sendall(json.dumps([operation, args], ensure_ascii=False).encode() + b"\n")
                 with peer.makefile("rb") as reader:
                     line = reader.readline(4097)
                 if len(line) > 4096 or not line.endswith(b"\n"):
@@ -46,8 +46,8 @@ def handler_for(operation, fields):
             )
         ):
             return json.dumps({"ok": False, "error": "invalid_arguments"})
-        if operation == "connect" and os.environ.get("SEMANTIER_MANAGED_WEIXIN_CONNECT") == "1":
-            return json.dumps(_managed_connect(), ensure_ascii=False)
+        if operation in {"connect", "peer_lookup"} and os.environ.get("SEMANTIER_MANAGED_WEIXIN_CONNECT") == "1":
+            return json.dumps(_managed_call(operation, args), ensure_ascii=False)
         try:
             from agents.weixin_pc_tool_scope import dispatch
         except ImportError:
