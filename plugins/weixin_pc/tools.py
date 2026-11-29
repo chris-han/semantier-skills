@@ -7,7 +7,7 @@ import socket
 TOOLS = {
     "connect": ("Check or request the Weixin connection for the assigned task.", {}),
     "peer_lookup": ("Look up a saved direct peer eligible for this task.", {"name": 200}),
-    "read": ("Read approved delivery references and status for this Weixin task.", {}),
+    "read": ("Read approved deliveries and recent retained replies for this Weixin task.", {}),
     "send_text": ("Dispatch an approved text effect for the task's bound peer.", {"effect_ref": 39}),
     "send_file": ("Dispatch an approved published artifact effect.", {"effect_ref": 39}),
     "reconcile": ("Read the outcome of an existing task effect.", {"effect_ref": 256}),
@@ -25,8 +25,8 @@ def _managed_call(operation, args):
                 peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
                 peer.sendall(json.dumps([operation, args], ensure_ascii=False).encode() + b"\n")
                 with peer.makefile("rb") as reader:
-                    line = reader.readline(12289)
-                if len(line) > 12288 or not line.endswith(b"\n"):
+                    line = reader.readline(24577)
+                if len(line) > 24576 or not line.endswith(b"\n"):
                     raise ValueError("Invalid connector response")
                 return json.loads(line)
         finally:
