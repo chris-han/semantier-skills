@@ -9,6 +9,7 @@ Plugin authoring guidance lives in [docs/derived/semantier-marketplace-plugin-cr
 - `business_answers` — `chris-han/semantier-skills/plugins/business_answers`
 
 - `feishu_meeting_coordinator`
+- `weixin_pc` — `chris-han/semantier-skills/plugins/weixin_pc`
 - `auto_resume_screening`
 - `vc_github_opportunity_radar`
 - `evidence_driven_opportunity_discovery`
