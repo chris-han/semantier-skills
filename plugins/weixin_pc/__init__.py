@@ -15,6 +15,7 @@ def register(ctx):
     ctx.register_tool(name="weixin_pc_peer_lookup", toolset="weixin_pc", **_tool_options("peer_lookup"))
     ctx.register_tool(name="weixin_pc_read", toolset="weixin_pc", **_tool_options("read"))
     ctx.register_tool(name="weixin_pc_record_meeting_reply", toolset="weixin_pc", **_tool_options("record_meeting_reply"))
+    ctx.register_tool(name="weixin_pc_prepare_meeting", toolset="weixin_pc", **_tool_options("prepare_meeting"))
     ctx.register_tool(name="weixin_pc_prepare_text", toolset="weixin_pc", **_tool_options("prepare_text"))
     ctx.register_tool(name="weixin_pc_prepare_file", toolset="weixin_pc", **_tool_options("prepare_file"))
     ctx.register_tool(name="weixin_pc_send_text", toolset="weixin_pc", **_tool_options("send_text"))
