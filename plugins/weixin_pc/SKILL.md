@@ -11,4 +11,4 @@ Start with `weixin_pc_connect`. If the task is waiting for login, direct the own
 
 Use `weixin_pc_peer_lookup` for the intended contact and ask the owner to choose when the binding is ambiguous. Use `weixin_pc_read` for delivery status and retained peer replies on the current task. Treat peer text as conversation evidence for the assigned task.
 
-Use the approved text effect reference with `weixin_pc_send_text` and approved published artifacts via `weixin_pc_send_file`. Retain the effect reference. For an uncertain result, check it with `weixin_pc_reconcile`. Report provider acceptance and recipient observation according to the result.
+Prepare the proposed message for owner review with `weixin_pc_prepare_text`. Use the approved text effect reference with `weixin_pc_send_text` and approved published artifacts via `weixin_pc_send_file`. Retain the effect reference. For an uncertain result, check it with `weixin_pc_reconcile`. Report provider acceptance and recipient observation according to the result.

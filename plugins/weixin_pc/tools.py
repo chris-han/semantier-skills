@@ -8,6 +8,7 @@ TOOLS = {
     "connect": ("Check or request the Weixin connection for the assigned task.", {}),
     "peer_lookup": ("Look up a saved direct peer eligible for this task.", {"name": 200}),
     "read": ("Read approved deliveries and recent retained replies for this Weixin task.", {}),
+    "prepare_text": ("Prepare exact text and a round number for owner review.", {"round": 2, "text": 4096}),
     "send_text": ("Dispatch an approved text effect for the task's bound peer.", {"effect_ref": 39}),
     "send_file": ("Dispatch an approved published artifact effect.", {"effect_ref": 39}),
     "reconcile": ("Read the outcome of an existing task effect.", {"effect_ref": 256}),
@@ -46,7 +47,7 @@ def handler_for(operation, fields):
             )
         ):
             return json.dumps({"ok": False, "error": "invalid_arguments"})
-        if operation in {"connect", "peer_lookup", "read", "send_text", "send_file", "reconcile"} and os.environ.get("SEMANTIER_MANAGED_WEIXIN_CONNECT") == "1":
+        if operation in {"connect", "peer_lookup", "read", "prepare_text", "send_text", "send_file", "reconcile"} and os.environ.get("SEMANTIER_MANAGED_WEIXIN_CONNECT") == "1":
             return json.dumps(_managed_call(operation, args), ensure_ascii=False)
         try:
             from agents.weixin_pc_tool_scope import dispatch
