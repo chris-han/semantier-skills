@@ -21,7 +21,7 @@ def _managed_connect():
         directory = os.open(get_hermes_home(), os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW)
         try:
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
-                peer.settimeout(60)
+                peer.settimeout(115)
                 peer.connect(f"/proc/self/fd/{directory}/.weixin-connect.sock")
                 peer.sendall(b"connect\n")
                 with peer.makefile("rb") as reader:
