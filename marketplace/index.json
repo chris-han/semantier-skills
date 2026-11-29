@@ -221,5 +221,32 @@
       "package_ref": "6e1e668bdad981de6edc2a97cfa95c16ee23a26a",
       "content_hash": "sha256:61375f2c599edc839adc12dd73e792aec120541f962247c9352ee09eb819ddea"
     }
+  ],
+  "agent_profiles": [
+    {
+      "id": "chris-han/semantier-skills/profiles/knowledge-formation",
+      "name": "Knowledge Formation Agent",
+      "version": "0.1.0",
+      "type": "agent-profile",
+      "path": "profiles/knowledge-formation",
+      "description": "Quality-first, source-grounded knowledge formation specialist for Semantier.",
+      "author": "Semantier",
+      "category": "Knowledge Formation",
+      "tags": [
+        "agent-profile",
+        "knowledge-formation",
+        "source-grounded"
+      ],
+      "source": "custom-marketplace",
+      "trust_level": "community",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/bb50693fe018dea3ccbbf5dc8de8e197b198af6a/profiles/knowledge-formation",
+      "repo": "https://github.com/chris-han/semantier-skills",
+      "archive_url": "https://raw.githubusercontent.com/chris-han/semantier-skills/bb50693fe018dea3ccbbf5dc8de8e197b198af6a/releases/profiles/knowledge-formation/0.1.0/knowledge-formation-0.1.0.tar.gz",
+      "sha256": "2b2b9f7f9497043e1ab3435b4a959c0645e23cb692b56a5cd0b216e34f10c187",
+      "preferred_model": "openai/gpt-6.2-sol",
+      "license": "All rights reserved",
+      "source_commit": "bb50693fe018dea3ccbbf5dc8de8e197b198af6a",
+      "source_path": "profiles/knowledge-formation"
+    }
   ]
 }
