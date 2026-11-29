@@ -26,7 +26,7 @@ Each standalone package under `skills/**/` must keep a human-facing `README.md` 
 
 ## Agent Profile Distributions
 
-- [Knowledge Formation Agent](profiles/knowledge-formation/README.md) — native Hermes profile distribution with GPT-6.2-Sol preference and the quality-first Knowledge Formation skill. Install from a local source checkout using Hermes' profile installer. Profile-type Skill Market installation is not yet supported; this source listing is not a live marketplace release.
+- [Knowledge Formation Agent](profiles/knowledge-formation/README.md) — native Hermes profile distribution with GPT-6.2-Sol preference and the quality-first Knowledge Formation skill. [Download v0.1.0 native profile archive](releases/profiles/knowledge-formation/0.1.0/README.md) for Hermes Import profile, or install from a local source checkout. Profile-type Skill Market installation is not yet supported; this release is not a live marketplace listing.
 
 ## Plugin Layout
 
