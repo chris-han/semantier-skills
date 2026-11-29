@@ -8,7 +8,7 @@ TOOLS = {
     "connect": ("Check or request the Weixin connection for the assigned task.", {}),
     "peer_lookup": ("Look up a saved direct peer eligible for this task.", {"name": 200}),
     "read": ("Read approved deliveries and recent retained replies for this Weixin task.", {}),
-    "prepare_text": ("Prepare exact text and a round number for owner review.", {"round": 2, "text": 4096}),
+    "prepare_text": ("Prepare exact text for owner review and deliver it after approval while this run is active.", {"round": 2, "text": 4096}),
     "send_text": ("Dispatch an approved text effect for the task's bound peer.", {"effect_ref": 39}),
     "send_file": ("Dispatch an approved published artifact effect.", {"effect_ref": 39}),
     "reconcile": ("Read the outcome of an existing task effect.", {"effect_ref": 256}),
