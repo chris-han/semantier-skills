@@ -878,7 +878,7 @@ class MeetingCoordinatorStore:
                     creator_delivery_binding_json, status, created_at, updated_at,
                     payload_json
                 )
-                VALUES (?, ?, ?, 'feishu', ?, ?, ?, NULL, ?, 'pending_start', ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, 'pending_start', ?, ?, ?)
                 """, """
                 INSERT INTO meeting_rsvp_monitors(
                     monitor_id, workspace_id, creator_user_id, platform, event_id,
@@ -886,12 +886,13 @@ class MeetingCoordinatorStore:
                     creator_delivery_binding_json, status, created_at, updated_at,
                     payload_json
                 )
-                VALUES (%s, %s, %s, 'feishu', %s, %s, %s, NULL, %s, 'pending_start', %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, NULL, %s, 'pending_start', %s, %s, %s)
                 """),
                 (
                     monitor_id,
                     payload["workspace_id"],
                     payload["creator_user_id"],
+                    "weixin_pc" if payload.get("platform") == "weixin_pc" else "feishu",
                     payload["event_id"],
                     payload["event_revision_id"],
                     payload["calendar_id"],
