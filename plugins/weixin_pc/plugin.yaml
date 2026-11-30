@@ -1,0 +1,7 @@
+name: weixin_pc
+version: 0.1.0
+description: Personal Weixin PC operations through the Semantier connector.
+author: Semantier
+kind: standalone
+platforms:
+  - linux
