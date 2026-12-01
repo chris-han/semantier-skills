@@ -1,13 +1,10 @@
 # WeChat Article Generation
 
-v0.5.0. One native Hermes plugin bundles a writing skill and two narrow tools: session-bound desktop preview readiness, and deterministic reader-evidence completeness/relative popularity calculation. Browser interaction uses Hermes desktop_preview and drive_preview on the selected guest through the native desktop target binding and Electron PreviewFrameAccess.
+v0.6.0 uses the visible Semantier Desktop browser for two workflows.
 
-The readiness tool checks the native turn binding. Windows acceptance must still demonstrate read-only use of the same visible, user-authenticated WeChat management tab. Actual third-party completion metrics are not assumed. No credentials, cookies, or private account data are included.
+- **External discovery.** Search public-account articles in WeRead or another accessible index. Capture the query, original link, publisher, publication date, visible text and source status. Deduplicate by WeChat article identity. Apply date, account and keyword filters to the observed candidate pool. Relevance and measured popularity have separate sort definitions.
+- **Authorized analytics.** Read the selected account’s published-article and analytics pages in WeChat Official Accounts. Use exact readership, observed completion and a comparable same-account historical baseline for reader-acceptance qualification.
 
-Use the exact Semantier Marketplace release. The package needs no supplier SDK or extra browser.
+The plugin keeps the existing `wechat_article_browser_status` and `wechat_article_evidence_check` tools. Browser interaction uses native `desktop_preview` and `drive_preview`. Sign in to WeRead through the visible QR prompt when required. Missing or incomparable metrics yield `FORMAT_EVIDENCE_INSUFFICIENT`. The skill can still derive provisional narrative candidates and rule-linked editorial suggestions.
 
-## Implementation plan and retained evidence
-
-The v0.4.0 Windows same-tab acceptance and eight focused checks remain valid at their original revisions. v0.5.0 keeps both native tools and replaces the ambiguous observation time with publication time, measured bounds, collection time, metric definitions and provenance. Old observations with insufficient timing remain usable for editorial discovery.
-
-Use configured RedFox only after a real discovery and historical-series response. Use the existing authenticated preview for authorized owner analytics. The mpdt field mapping informs inspection of separate 7-day reader and 30-day pageview completion measures. This package does not depend on mpdt's session or Chrome code. Require exact readership, actual completion and a comparable same-account baseline for format qualification.
+The [reference implementation](https://github.com/jayhigh425/wechat-article-search-skill) informs the query configuration, original-link retention, deduplication and retrieval status. Install the exact package through Semantier Marketplace and enable it for the intended Agent Profile.

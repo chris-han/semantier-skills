@@ -39,7 +39,14 @@ class PackageTests(unittest.TestCase):
             def register_skill(self, **kw): skills[kw["name"]] = kw
         register(Context())
         self.assertEqual(set(tools), {"wechat_article_browser_status", "wechat_article_evidence_check"})
-        self.assertTrue(skills["wechat_article_generation"]["path"].is_file())
+        skill_path = skills["wechat_article_generation"]["path"]
+        self.assertTrue(skill_path.is_file())
+        frontmatter = skill_path.read_text(encoding="utf-8").split("---", 2)[1]
+        manifest = skill_path.with_name("plugin.yaml").read_text(encoding="utf-8")
+        self.assertIn("\nversion: 0.6.0\n", frontmatter)
+        self.assertIn("\nversion: 0.6.0\n", manifest)
+        self.assertIn("### 外部文章发现", skill_path.read_text(encoding="utf-8"))
+        self.assertIn("### 授权账号分析", skill_path.read_text(encoding="utf-8"))
 
     def test_complete_is_not_verified(self):
         result = self.check()
