@@ -1,0 +1,10 @@
+name: wechat_article_generation
+version: 0.4.0
+description: Evidence-grounded WeChat article discovery and narrative generation using the authorized desktop browser.
+author: Semantier
+kind: standalone
+platforms: [windows, linux, macos]
+exact_market_release: true
+provides_tools:
+  - wechat_article_browser_status
+  - wechat_article_evidence_check
