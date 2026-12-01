@@ -259,6 +259,23 @@
       "repo": "https://github.com/chris-han/semantier-skills",
       "package_ref": "88ad1f4199e2b13f4f3ae2f1ab08db984dbf17d3",
       "content_hash": "sha256:6191f64f31d0e2beeb098f8ead643d2ba9947ab7d84bd7582da5f1f884db58ca"
+    },
+    {
+      "id": "chris-han/semantier-skills/plugins/skfef",
+      "name": "skfef",
+      "version": "0.1.0",
+      "type": "plugin",
+      "path": "plugins/skfef",
+      "description": "Source-grounded knowledge engineering evaluation: KEQ, KBQ, KVQ and KUQ.",
+      "author": "Semantier",
+      "category": "Knowledge Engineering",
+      "tags": ["knowledge-engineering", "knowledge-formation", "evaluation", "preservation"],
+      "source": "custom-marketplace",
+      "trust_level": "community",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/fa3e205f312879443d1409c6d0e0da35e1ec0820/plugins/skfef",
+      "repo": "https://github.com/chris-han/semantier-skills",
+      "package_ref": "fa3e205f312879443d1409c6d0e0da35e1ec0820",
+      "content_hash": "sha256:474332afa44f761842727a97c93bf8b62d14a0440700ec369f255341e87b4689"
     }
   ],
   "agent_profiles": [
