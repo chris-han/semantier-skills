@@ -35,12 +35,27 @@ def test_registration():
         def __init__(self):
             self.tools = {}
             self.skills = {}
+            self.commands = {}
+        def register_cli_command(self, **kw):
+            self.commands[kw["name"]] = kw
         def register_tool(self, **kw):
             self.tools[kw["name"]] = kw
         def register_skill(self, **kw):
             self.skills[kw["name"]] = kw
     c = Context()
     plugin.register(c)
-    assert set(c.tools) == {"skfef_prepare_trial", "skfef_inspect_artifact"}
+    assert set(c.tools) == {"skfef_dataset", "skfef_prepare_trial", "skfef_inspect_artifact"}
     assert all(t["toolset"] == "skfef" for t in c.tools.values())
     assert c.skills["skfef"]["path"].is_file()
+    assert set(c.commands) == {"skfef"}
+
+def test_invalid_download_leaves_no_installed_dataset(tmp_path, monkeypatch):
+    import pytest
+    from skfef import datasets
+
+    entry = datasets._catalog()[0]
+    monkeypatch.setattr(datasets, "_download", lambda cfg: b"not the archive")
+    root = tmp_path / entry["id"] / entry["version"]
+    with pytest.raises(ValueError, match="ZIP size or SHA-256 mismatch"):
+        datasets._install(entry, root)
+    assert not root.exists()

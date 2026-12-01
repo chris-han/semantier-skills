@@ -23,6 +23,14 @@ TRIAL = {
 }
 
 TOOL_SCHEMAS = {
+    "skfef_dataset": (
+        "List benchmark datasets, install an exact version into the active profile, "
+        "or replay its retained judgments offline. This does not invoke a model.",
+        {"type": "object", "properties": {
+            "action": {"enum": ["list", "install", "replay"]},
+            "id": {"type": "string"}, "version": {"type": "string"},
+        }, "required": ["action"], "additionalProperties": False},
+    ),
     "skfef_prepare_trial": (
         "Render the frozen Tender v1 source-only S0 prompt from a candidate-visible trial. "
         "Use in the evaluation controller, not inside a measured candidate turn. Never supply references.",

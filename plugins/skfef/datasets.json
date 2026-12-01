@@ -1,0 +1,14 @@
+{
+  "schema": "skfef.dataset-catalog.v1",
+  "datasets": [
+    {
+      "id": "skfef-tender-law",
+      "version": "1.0.0",
+      "filename": "skfef-tender-law-1.0.0.zip",
+      "bytes": 142400,
+      "sha256": "c5856ddd13384cfe5d6b7d319fa1f69860ae595051d13f865951e870d27fd8e8",
+      "download_url": "https://assets.semantier.cn/datasets/skfef/1.0.0/skfef-tender-law-1.0.0.zip",
+      "feishu_url": "https://semantier.feishu.cn/file/HJbSboDSAoHznXxk1jkcQltznef"
+    }
+  ]
+}
