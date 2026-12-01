@@ -1,5 +1,5 @@
 name: wechat_article_generation
-version: 0.4.0
+version: 0.5.0
 description: Evidence-grounded WeChat article discovery and narrative generation using the authorized desktop browser.
 author: Semantier
 kind: standalone

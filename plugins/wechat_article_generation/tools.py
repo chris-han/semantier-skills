@@ -1,6 +1,6 @@
 """Deterministic checks; acquisition stays with Hermes' native browser tools."""
 import json
-from datetime import datetime
+from datetime import datetime, time
 from math import isfinite
 from statistics import median
 
@@ -35,26 +35,80 @@ def _timestamp(value):
 
 
 def _number(value):
-    return type(value) in (int, float) and isfinite(value)
+    return type(value) is int or (type(value) is float and isfinite(value))
 
 
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def _observation(row):
-    if not isinstance(row, dict):
-        return False
-    if not all(_text(row.get(k)) for k in ("article_id", "account", "source_ref", "article_type", "position")):
-        return False
+def _source(row):
+    source = row.get("source")
+    if isinstance(source, dict) and all(_text(source.get(k)) for k in ("provider", "series", "ref")):
+        return source["provider"], source["series"]
+    return None
+
+
+def _measurement(row):
+    start, end, collected = (
+        _timestamp(row.get(key))
+        for key in ("measurement_start", "measurement_end", "collected_at")
+    )
+    if start and end and collected and start < end <= collected:
+        return start, end
+    return None
+
+
+def _window(row):
+    published = _timestamp(row.get("published_at"))
+    measurement = _measurement(row)
+    basis = row.get("window_basis")
+    if not published or not measurement:
+        return None
+    start, end = measurement
+    if basis == "publication_elapsed":
+        anchor = published
+    elif basis == "publication_day":
+        local_publication = published.astimezone(start.tzinfo)
+        anchor = datetime.combine(local_publication.date(), time.min, start.tzinfo)
+    else:
+        return None
+    if start < anchor or end <= published:
+        return None
+    return basis, start - anchor, end - anchor
+
+
+def _read_signature(row):
+    if not isinstance(row, dict) or not all(
+        _text(row.get(k)) for k in ("article_id", "account", "article_type", "position", "metric_definition")
+    ):
+        return None
     if type(row.get("reads")) is not int or row["reads"] < 0 or row.get("exact") is not True:
-        return False
-    if row.get("read_metric") not in ("read_users", "read_views"):
-        return False
-    start, end = _timestamp(row.get("published_at")), _timestamp(row.get("observed_at"))
-    window = row.get("window_hours")
-    return bool(start and end and _number(window) and window > 0
-                and abs((end - start).total_seconds() / 3600 - window) <= 1)
+        return None
+    source, window = _source(row), _window(row)
+    if row.get("read_metric") not in ("read_users", "read_views") or not source or not window:
+        return None
+    return (
+        row["account"], row["read_metric"], row["metric_definition"],
+        row["article_type"], row["position"], source, window,
+    )
+
+
+def _valid_completion(completion, article):
+    window = _measurement(completion)
+    rate = completion.get("rate")
+    count = completion.get("denominator_count")
+    return (
+        _number(rate) and 0 <= rate <= 1
+        and _text(completion.get("definition"))
+        and completion.get("denominator_metric") in ("read_users", "read_views")
+        and (count is None or (type(count) is int and count > 0))
+        and completion.get("measurement") in ("platform_observed", "authorized_measured")
+        and _source(completion) is not None
+        and isinstance(article, dict)
+        and _text(article.get("article_id")) and completion.get("article_id") == article["article_id"]
+        and window is not None and window == _measurement(article)
+    )
 
 
 def evidence_check(args, **kwargs):
@@ -62,33 +116,26 @@ def evidence_check(args, **kwargs):
     completion = args.get("completion")
     baseline = args.get("baseline")
     errors = []
-    if not _observation(article):
+    signature = _read_signature(article)
+    if not signature:
         errors.append("READS_MISSING_OR_INVALID")
     if not isinstance(completion, dict):
         errors.append("COMPLETION_MISSING")
-    else:
-        rate = completion.get("rate")
-        if (not _number(rate) or not 0 <= rate <= 1
-                or not _text(completion.get("source_ref"))
-                or not _text(completion.get("definition"))
-                or completion.get("measurement") not in ("platform_observed", "authorized_measured")
-                or not isinstance(article, dict)
-                or completion.get("window_hours") != article.get("window_hours")
-                or _timestamp(completion.get("observed_at")) is None
-                or _timestamp(completion.get("observed_at")) != _timestamp(article.get("observed_at"))):
-            errors.append("COMPLETION_INVALID_OR_INCOMPARABLE")
+    elif not _valid_completion(completion, article):
+        errors.append("COMPLETION_INVALID_OR_INCOMPARABLE")
     ratio = None
     baseline_median = None
-    if not isinstance(baseline, list) or len(baseline) < 10 or not _observation(article):
+    if not isinstance(baseline, list) or len(baseline) < 10 or not signature:
         errors.append("BASELINE_INSUFFICIENT")
+    elif any(_read_signature(row) != signature for row in baseline):
+        errors.append("BASELINE_INCOMPARABLE")
     else:
-        keys = ("account", "read_metric", "window_hours", "article_type", "position")
-        ids = [row.get("article_id") for row in baseline if isinstance(row, dict)]
-        if (not all(_observation(row) for row in baseline)
-                or len(set(ids)) != len(baseline)
-                or article["article_id"] in ids
-                or not all(all(row.get(k) == article.get(k) for k in keys) for row in baseline)
-                or not all(_timestamp(row["published_at"]) < _timestamp(article["published_at"]) for row in baseline)):
+        ids = {row["article_id"] for row in baseline}
+        published = _timestamp(article["published_at"])
+        if (
+            len(ids) != len(baseline) or article["article_id"] in ids
+            or any(_timestamp(row["published_at"]) >= published for row in baseline)
+        ):
             errors.append("BASELINE_INCOMPARABLE")
         else:
             baseline_median = median(row["reads"] for row in baseline)
