@@ -25,10 +25,11 @@ TRIAL = {
 TOOL_SCHEMAS = {
     "skfef_dataset": (
         "List benchmark datasets, install an exact version into the active profile, "
-        "or replay its retained judgments offline. This does not invoke a model.",
+        "from its Feishu ZIP, or replay its retained judgments offline. This does not invoke a model.",
         {"type": "object", "properties": {
             "action": {"enum": ["list", "install", "replay"]},
             "id": {"type": "string"}, "version": {"type": "string"},
+            "archive_path": {"type": "string", "description": "Local ZIP downloaded from the catalog Feishu link."},
         }, "required": ["action"], "additionalProperties": False},
     ),
     "skfef_prepare_trial": (

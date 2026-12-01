@@ -49,15 +49,16 @@ def test_registration():
     assert c.skills["skfef"]["path"].is_file()
     assert set(c.commands) == {"skfef"}
 
-def test_invalid_download_leaves_no_installed_dataset(tmp_path, monkeypatch):
+def test_invalid_download_leaves_no_installed_dataset(tmp_path):
     import pytest
     from skfef import datasets
 
     entry = datasets._catalog()[0]
-    monkeypatch.setattr(datasets, "_download", lambda cfg: b"not the archive")
+    archive = tmp_path / "bad.zip"
+    archive.write_bytes(b"not the archive")
     root = tmp_path / entry["id"] / entry["version"]
     with pytest.raises(ValueError, match="ZIP size or SHA-256 mismatch"):
-        datasets._install(entry, root)
+        datasets._install(entry, root, archive)
     assert not root.exists()
 
 

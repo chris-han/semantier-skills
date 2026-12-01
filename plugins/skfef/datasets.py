@@ -1,4 +1,4 @@
-"""Download and replay immutable SKFEF datasets in the active Hermes profile."""
+"""Install and replay immutable SKFEF datasets in the active Hermes profile."""
 import hashlib
 import io
 import json
@@ -7,21 +7,12 @@ import re
 import subprocess
 import sys
 import tempfile
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
 from zipfile import BadZipFile, ZipFile
 
 _CATALOG = Path(__file__).with_name("datasets.json")
 _MEMBER = re.compile(r"[A-Za-z0-9_-]+(?:[./-][A-Za-z0-9_-]+)*")
 _MAX_BYTES = 16 * 1024 * 1024
 _RESERVED = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.IGNORECASE)
-
-
-class _HttpsRedirects(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if urlsplit(newurl).scheme != "https":
-            raise ValueError("Dataset redirect must use HTTPS")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _catalog():
@@ -37,17 +28,6 @@ def _entry(args):
 
 def _sha(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def _download(entry):
-    url = entry["download_url"]
-    length = entry["bytes"]
-    if urlsplit(url).scheme != "https" or not 0 < length <= _MAX_BYTES:
-        raise ValueError("Invalid dataset catalog route")
-    with build_opener(_HttpsRedirects()).open(url, timeout=30) as response:
-        if response.status != 200:
-            raise ValueError("Dataset server did not return complete bytes")
-        return response.read(length + 1)
 
 
 def _members(entry, blob):
@@ -82,11 +62,14 @@ def _validate_install(entry, root):
     return members
 
 
-def _install(entry, root):
+def _install(entry, root, archive_path):
     if root.exists():
         _validate_install(entry, root)
         return "ALREADY_INSTALLED"
-    blob = _download(entry)
+    if not archive_path:
+        raise ValueError("Download the ZIP from " + entry["feishu_url"] + " and pass its local path")
+    with Path(archive_path).open("rb") as archive:
+        blob = archive.read(entry["bytes"] + 1)
     members = _members(entry, blob)
     root.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".skfef-", dir=root.parent) as temporary:
@@ -132,7 +115,7 @@ def manage_dataset(args, **kwargs):
 
         root = get_hermes_home() / "datasets" / entry["id"] / entry["version"]
         if action == "install":
-            return json.dumps({"status": _install(entry, root), "id": entry["id"],
+            return json.dumps({"status": _install(entry, root, args.get("archive_path")), "id": entry["id"],
                                "version": entry["version"], "bytes": entry["bytes"],
                                "sha256": entry["sha256"]})
         if action == "replay":
@@ -149,10 +132,13 @@ def setup_cli(parser):
         command = commands.add_parser(action)
         command.add_argument("id")
         command.add_argument("dataset_version", metavar="version")
+        if action == "install":
+            command.add_argument("--archive", dest="archive_path")
 
 
 def dataset_cli(args):
     payload = manage_dataset({"action": args.action, "id": getattr(args, "id", None),
-                              "version": getattr(args, "dataset_version", None)})
+                              "version": getattr(args, "dataset_version", None),
+                              "archive_path": getattr(args, "archive_path", None)})
     print(payload)
     return int(json.loads(payload)["status"] == "DATASET_ERROR")

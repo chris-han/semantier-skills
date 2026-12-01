@@ -10,13 +10,13 @@ Source: the Semantier SKFEF Tender v1 and preservation diagnostic research. Hist
 
 ## Portable Tender Law benchmark
 
-Use `skfef_dataset` to list the catalog, install `skfef-tender-law` version `1.0.0`, and replay its retained assessments offline. Installation verifies the archive size and SHA-256, verifies each member, and extracts into the active Hermes profile. Install uses the public OSS URL. The Feishu link is for browser download. The catalog is in [datasets.json](datasets.json).
+Use `skfef_dataset` to list the catalog, install `skfef-tender-law` version `1.0.0`, and replay its retained assessments offline. Installation verifies the archive size and SHA-256, verifies each member, and extracts into the active Hermes profile. Download the ZIP using the password-protected Feishu browser link, then pass the downloaded file to the installer. The catalog is in [datasets.json](datasets.json).
 
 On a desktop with the plugin enabled, the Semantier CLI exposes the same operations without a model:
 
 ```text
 hermes skfef list
-hermes skfef install skfef-tender-law 1.0.0
+hermes skfef install skfef-tender-law 1.0.0 --archive /path/to/skfef-tender-law-1.0.0.zip
 hermes skfef replay skfef-tender-law 1.0.0
 ```
 
