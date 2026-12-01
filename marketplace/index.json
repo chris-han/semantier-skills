@@ -242,10 +242,10 @@
     {
       "id": "chris-han/semantier-skills/plugins/wechat_article_generation",
       "name": "wechat_article_generation",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "type": "plugin",
       "path": "plugins/wechat_article_generation",
-      "description": "Research WeChat readership evidence and rewrite articles using the authorized desktop browser.",
+      "description": "Discover public-account WeChat articles, assess authorized readership evidence, and review editorial drafts.",
       "author": "Semantier",
       "category": "Productivity",
       "tags": [
@@ -255,10 +255,10 @@
       ],
       "source": "custom-marketplace",
       "trust_level": "community",
-      "homepage": "https://github.com/chris-han/semantier-skills/tree/fa2e708bfc2e41765957dfd1a319d8a1b671fa82/plugins/wechat_article_generation",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/88ad1f4199e2b13f4f3ae2f1ab08db984dbf17d3/plugins/wechat_article_generation",
       "repo": "https://github.com/chris-han/semantier-skills",
-      "package_ref": "fa2e708bfc2e41765957dfd1a319d8a1b671fa82",
-      "content_hash": "sha256:05969f7499640674e40ac3f9013fe173728623df175bc9ce602b5bdea792d458"
+      "package_ref": "88ad1f4199e2b13f4f3ae2f1ab08db984dbf17d3",
+      "content_hash": "sha256:6191f64f31d0e2beeb098f8ead643d2ba9947ab7d84bd7582da5f1f884db58ca"
     }
   ],
   "agent_profiles": [
