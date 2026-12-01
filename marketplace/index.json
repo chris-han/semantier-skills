@@ -242,7 +242,7 @@
     {
       "id": "chris-han/semantier-skills/plugins/wechat_article_generation",
       "name": "wechat_article_generation",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "type": "plugin",
       "path": "plugins/wechat_article_generation",
       "description": "Research WeChat readership evidence and rewrite articles using the authorized desktop browser.",
@@ -255,10 +255,10 @@
       ],
       "source": "custom-marketplace",
       "trust_level": "community",
-      "homepage": "https://github.com/chris-han/semantier-skills/tree/1540b98739783225b825723f4e47d3ebbddb722e/plugins/wechat_article_generation",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/fa2e708bfc2e41765957dfd1a319d8a1b671fa82/plugins/wechat_article_generation",
       "repo": "https://github.com/chris-han/semantier-skills",
-      "package_ref": "1540b98739783225b825723f4e47d3ebbddb722e",
-      "content_hash": "sha256:70283ae662f334e4914bcd7f635f47f45c0e69be2888e64adeb8f3ed448e9c37"
+      "package_ref": "fa2e708bfc2e41765957dfd1a319d8a1b671fa82",
+      "content_hash": "sha256:05969f7499640674e40ac3f9013fe173728623df175bc9ce602b5bdea792d458"
     }
   ],
   "agent_profiles": [
