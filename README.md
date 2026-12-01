@@ -21,6 +21,7 @@ Plugin authoring guidance lives in [docs/derived/semantier-marketplace-plugin-cr
 Each standalone package under `skills/**/` must keep a human-facing `README.md` next to the loader-facing `SKILL.md`. The README explains scope, entry points, tests, license/attribution and verified release status; the SKILL.md remains the concise agent execution contract.
 
 - [Semantier Thinking](skills/semantier-thinking/README.md) — progressive inquiry, decision, writing, ethics and organizational reasoning.
+- [Semantier Knowledge & Reasoning Triage](skills/reasoning-triage/README.md) — formation-time knowledge representation, authority and formalization selection; application-time evaluator selection (source candidate).
 - [Threat Intelligence and CVE](skills/security/threat-intel-cve/README.md) — software vulnerability assessment (source candidate; licensing and official release qualification outstanding).
 
 **Distribution boundary:** `marketplace/index.json` is the legacy plugin index, not the signed standalone-skill registry. The proposed Semantier Official endpoint is `https://assets.semantier.cn/skills/v1/catalog.json`; GitHub availability does not establish a signed production release or verified HTTPS endpoint.
