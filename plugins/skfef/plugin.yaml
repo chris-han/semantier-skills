@@ -1,5 +1,5 @@
 name: skfef
-version: 0.2.0
+version: 0.2.1
 description: Semantier Knowledge Formation Evaluation Framework; source-grounded knowledge engineering benchmark preparation and artifact inspection.
 author: Semantier
 kind: standalone

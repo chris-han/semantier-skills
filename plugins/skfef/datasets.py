@@ -148,10 +148,11 @@ def setup_cli(parser):
     for action in ("install", "replay"):
         command = commands.add_parser(action)
         command.add_argument("id")
-        command.add_argument("version")
+        command.add_argument("dataset_version", metavar="version")
 
 
 def dataset_cli(args):
-    payload = manage_dataset(vars(args))
+    payload = manage_dataset({"action": args.action, "id": getattr(args, "id", None),
+                              "version": getattr(args, "dataset_version", None)})
     print(payload)
     return int(json.loads(payload)["status"] == "DATASET_ERROR")

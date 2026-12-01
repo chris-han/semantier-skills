@@ -59,3 +59,16 @@ def test_invalid_download_leaves_no_installed_dataset(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="ZIP size or SHA-256 mismatch"):
         datasets._install(entry, root)
     assert not root.exists()
+
+
+def test_dataset_version_does_not_set_global_cli_version():
+    from argparse import ArgumentParser
+    from skfef import datasets
+
+    parser = ArgumentParser()
+    parser.add_argument("--version", action="store_true")
+    command = parser.add_subparsers(required=True).add_parser("skfef")
+    datasets.setup_cli(command)
+    args = parser.parse_args(["skfef", "install", "skfef-tender-law", "1.0.0"])
+    assert args.dataset_version == "1.0.0"
+    assert args.version is False
