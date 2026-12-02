@@ -4,7 +4,7 @@
     {
       "id": "chris-han/semantier-skills/plugins/skillopt_sleep",
       "name": "skillopt_sleep",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "type": "plugin",
       "path": "plugins/skillopt_sleep",
       "description": "Bounded pinned SkillOpt-Sleep optimization routed to Semantier Learning",
@@ -310,13 +310,13 @@
       ],
       "source": "custom-marketplace",
       "trust_level": "community",
-      "homepage": "https://github.com/chris-han/semantier-skills/tree/bb50693fe018dea3ccbbf5dc8de8e197b198af6a/profiles/knowledge-formation",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/da98a310bdecc93b3252dc610585b89884e40648/profiles/knowledge-formation",
       "repo": "https://github.com/chris-han/semantier-skills",
-      "archive_url": "https://raw.githubusercontent.com/chris-han/semantier-skills/bb50693fe018dea3ccbbf5dc8de8e197b198af6a/releases/profiles/knowledge-formation/0.1.0/knowledge-formation-0.1.0.tar.gz",
-      "sha256": "2b2b9f7f9497043e1ab3435b4a959c0645e23cb692b56a5cd0b216e34f10c187",
+      "archive_url": "https://raw.githubusercontent.com/chris-han/semantier-skills/71173654803b7acf26a19d92c026d2b51f304c0b/releases/profiles/knowledge-formation/0.1.1/knowledge-formation-0.1.1.tar.gz",
+      "sha256": "1232e4db07f3fe088db866e0809b55127ceed76778489f713ff366d07e770569",
       "preferred_model": "openai/gpt-6.2-sol",
       "license": "All rights reserved",
-      "source_commit": "bb50693fe018dea3ccbbf5dc8de8e197b198af6a",
+      "source_commit": "71173654803b7acf26a19d92c026d2b51f304c0b",
       "source_path": "profiles/knowledge-formation"
     }
   ]
