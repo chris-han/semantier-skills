@@ -1,6 +1,6 @@
 # Knowledge Formation Agent / 知识构建专家
 
-Native Hermes Profile Distribution v0.1.0. Author: Semantier. Designed for quality-first Build Time knowledge formation using GPT-6.2-Sol and complete governed source scope when feasible. The bundled procedural skill is synchronized from Semantier Runtime's knowledge-formation skill. No new engine, model credentials, tenant state or approval authority are shipped.
+Native Hermes Profile Distribution v0.1.1. Author: Semantier. Designed for quality-first Build Time knowledge formation using GPT-6.2-Sol and complete governed source scope when feasible. The bundled procedural skill is synchronized from Semantier Runtime's knowledge-formation skill. No new engine, model credentials, tenant state or approval authority are shipped.
 
 ## Install from a local checkout
 
