@@ -1,0 +1,8 @@
+name: skillopt_sleep
+version: 0.1.0
+description: Bounded Microsoft SkillOpt-Sleep optimization routed to Semantier Learning.
+author: Semantier
+kind: standalone
+platforms:
+  - linux
+

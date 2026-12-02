@@ -6,6 +6,7 @@ Plugin authoring guidance lives in [docs/derived/semantier-marketplace-plugin-cr
 
 ## Included Packages
 
+- `skillopt_sleep` — `chris-han/semantier-skills/plugins/skillopt_sleep`
 - `business_answers` — `chris-han/semantier-skills/plugins/business_answers`
 
 - `feishu_meeting_coordinator`
