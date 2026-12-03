@@ -69,6 +69,20 @@ def inspect_artifact(args, **kwargs):
         return json.dumps({"status": "INVALID_ARTIFACT"})
     observation = "EMPTY" if not text.strip() else (
         "PROTOCOL_MARKUP_PRESENT" if _DSML.search(text) else "NONEMPTY_TEXT_UNASSESSED")
+    custody = args.get("output_custody")
+    validity = "UNMEASURED"
+    comparative_claim_valid = None
+    if custody is not None:
+        if not isinstance(custody, dict) or set(custody) != {
+                "verifier_visible", "expected_sha256", "observed_sha256"}:
+            return json.dumps({"status": "INVALID_ARTIFACT", "reason": "Invalid output_custody"})
+        visible = custody["verifier_visible"] is True
+        hashes_match = (_nonempty(custody["expected_sha256"]) and
+                        custody["expected_sha256"] == custody["observed_sha256"])
+        comparative_claim_valid = visible and hashes_match
+        validity = "SUPPORTED" if comparative_claim_valid else "APPARATUS_INVALID"
     return json.dumps({"status": observation, "candidate_sha256": _sha(text),
                        "candidate_bytes": len(text.encode("utf-8")),
-                       "semantic_assessment": "NOT_RUN", "native_execution_verified": False})
+                       "semantic_assessment": "NOT_RUN", "native_execution_verified": False,
+                       "V1_APPARATUS": validity,
+                       "comparative_claim_valid": comparative_claim_valid})

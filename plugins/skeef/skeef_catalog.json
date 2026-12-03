@@ -1,0 +1,191 @@
+{
+  "schema": "skeef.plugin-catalog.v2",
+  "generated_from": "semantier-dlm-research/catalogs/skeef-v2.json",
+  "source_sha256": "7bf430ee6388d1ee0a7a900e802c95d34011fde5fad8fa9bfca396984af7720c",
+  "framework": {
+    "id": "skeef",
+    "name": "Semantier Knowledge Engineering Evaluation Framework",
+    "name_zh": "司序知识工程评价框架",
+    "version": "2.0.0",
+    "dimensions": {
+      "KEQ": "source-grounded extraction quality",
+      "KBQ": "knowledge building and dependency fidelity",
+      "KVQ": "failure-derived knowledge, correction, preservation, semantic drift and independently assessed successors",
+      "KUQ": "actual consumption, downstream correctness, learning gain, forward transfer and retention"
+    },
+    "aggregation": "NO_FORCED_WEIGHTED_AGGREGATE",
+    "validity_contract": {
+      "V0_CONSTRUCT": "Invoke the actual target harness, entrypoint and owner-native component; disclose proxy or simplified execution.",
+      "V1_APPARATUS": "Bind matched inputs, tool environment, output custody and verifier-visible bytes before comparative claims.",
+      "V2_TREATMENT": "Distinguish installed, eligible, invoked, effective and consumed learning artifacts with exact evidence.",
+      "V3_COMPARABILITY": "Pin initial artifacts, catalogs, profiles, context, model/configuration, resources, order, verifier and isolation; disclose mismatch and unknowns.",
+      "V4_ATTRIBUTION": "Separate observed differences, treatment exposure, supported mechanisms and demonstrated causal effects."
+    }
+  },
+  "entries": [
+    {
+      "id": "skfef-tender-law",
+      "version": "1.0.0",
+      "group": "tender-law",
+      "kind": "dataset-package",
+      "status": "historical-supported",
+      "availability": "portable-package",
+      "supported_actions": [
+        "discover",
+        "install",
+        "prepare",
+        "replay",
+        "inspect"
+      ],
+      "historical_identity": "skfef-tender-law@1.0.0",
+      "archive": {
+        "filename": "skfef-tender-law-1.0.0.zip",
+        "bytes": 142400,
+        "sha256": "c5856ddd13384cfe5d6b7d319fa1f69860ae595051d13f865951e870d27fd8e8"
+      },
+      "protocol_owner": "studies/skfef-tender-portable-v1/delivery.md",
+      "evidence_refs": [
+        "studies/skfef-tender-baseline-v1/results.md",
+        "studies/skfef-preservation-diagnostic-v1/results.md"
+      ],
+      "independent_verifier": "retained package replay and study-owned frozen rubrics",
+      "claim_scope": "Historical Tender formation and preservation judgments over the frozen connected source family.",
+      "limitations": [
+        "Historical SKFEF identifier and schema remain authoritative for replay.",
+        "Replay does not establish legal Gold, institutional admission or current model capability."
+      ]
+    },
+    {
+      "id": "skillflow-lightweight-v1",
+      "version": "1",
+      "group": "skillflow",
+      "kind": "completed-study",
+      "status": "terminal-no-improvement",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover",
+        "inspect"
+      ],
+      "protocol_owner": "runtime:docs/plans/archive/2026-12-02-gpt56sol-harness-learning-benchmark-mvl-v1.md",
+      "evidence_refs": [],
+      "independent_verifier": "study-owned lightweight harness verifier",
+      "measured_result": "14/25 in both arms; zero observed gain",
+      "claim_scope": "Lightweight actor/curator harness result.",
+      "limitations": [
+        "The actor/curator did not exercise actual Semantier native product surfaces."
+      ]
+    },
+    {
+      "id": "skillflow-native-v2",
+      "version": "2",
+      "group": "skillflow",
+      "kind": "completed-study",
+      "status": "terminal-attribution-complete",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover",
+        "inspect"
+      ],
+      "protocol_owner": "studies/gpt56sol-native-dual-surface-v2/REPORT.md",
+      "evidence_refs": [
+        "studies/gpt56sol-native-dual-surface-v2/results-summary.json",
+        "studies/gpt56sol-native-dual-surface-v2/GAP-ATTRIBUTION.md",
+        "data/skillflow-benchmark/native-dual-surface-v2/results.jsonl"
+      ],
+      "evidence_pins": {
+        "ledger_sha256": "4a97dc5f4686c1cf21767172fdd532483765029f23daa0fbbde34e1569264ab1",
+        "summary_sha256": "619cbec58ba5ceb025bebe5b97ed90a0010512c81fdbb779995f6e67f9da37da",
+        "gap_attribution_revision": "29f7bd61194d952acde654965677ca828cece3a5"
+      },
+      "independent_verifier": "official SkillFlow task verifiers plus retained-evidence gap attribution",
+      "measured_result": "D0 12/25; D1/W0/W1 14/25; Desktop +8 pp; Workspace 0 pp; four retention probes passed; W1 task 1 background review interrupted",
+      "claim_scope": "One hundred genuine product UI/verifier pairs with preserved original scores.",
+      "limitations": [
+        "Both D0 misses were score-determining output-custody apparatus failures.",
+        "D1 task 2 proves skill consumption only; causal learning gain is not established.",
+        "D1 task 1 predates benchmark-created skill formation; initial-state parity and stochastic contributions remain unresolved."
+      ]
+    },
+    {
+      "id": "workflow-rsi-native-v1",
+      "version": "1",
+      "group": "workflow-rsi",
+      "kind": "completed-study",
+      "status": "terminal-verified-no-improvement",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover",
+        "inspect"
+      ],
+      "protocol_owner": "runtime:docs/plans/archive/2026-12-02-ontology-driven-durable-workflow-rsi-mvl-v1.md",
+      "evidence_refs": [
+        "runtime:docs/operational/evidence/workflow-learning-evidence-completion-v2/terminal-report.md"
+      ],
+      "independent_verifier": "native independent structural workflow assessment",
+      "measured_result": "Fixed baseline to one-shot formation qualified; one feedback-guided revision was NO_IMPROVEMENT / NOT_YET_ADMISSIBLE.",
+      "claim_scope": "Bounded native workflow formation, durable execution, evidence custody and Loop 1 assessment.",
+      "limitations": [
+        "No general workflow-engine parity, empirical RSI benefit, legal qualification or autonomous activation."
+      ]
+    },
+    {
+      "id": "skillopt-sleep-native-v1",
+      "version": "1",
+      "group": "workflow-rsi",
+      "kind": "completed-study",
+      "status": "terminal-no-improvement",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover",
+        "inspect"
+      ],
+      "protocol_owner": "runtime:docs/plans/archive/2026-12-02-hermes-upstream-skillopt-plugin-integration-mvl-v1.md",
+      "evidence_refs": [],
+      "independent_verifier": "reviewed six-task native integration protocol",
+      "measured_result": "0.25 -> 0.25; three trials rejected",
+      "claim_scope": "Native Loop 1 custody and negative-path behavior.",
+      "limitations": [
+        "No positive optimizer efficacy or live positive publication; not a Workflow IR optimizer."
+      ]
+    },
+    {
+      "id": "action-knowledge-workflow-v1",
+      "version": "1",
+      "group": "action-knowledge",
+      "kind": "completed-study",
+      "status": "terminal-bounded-integration",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover",
+        "inspect"
+      ],
+      "protocol_owner": "runtime:docs/plans/archive/2026-12-02-ontology-driven-durable-workflow-rsi-mvl-v1.md",
+      "evidence_refs": [],
+      "independent_verifier": "frozen fixture policy and native compiler/execution checks",
+      "claim_scope": "Source/version/authority-pinned governed action projection into a bounded executable workflow subset.",
+      "limitations": [
+        "Fixture conformance is not independent legal truth, arbitrary durable operator support or institutional authority."
+      ]
+    },
+    {
+      "id": "skeef-agentic-graphrag-comparative-mvl-v1",
+      "version": "1",
+      "group": "tender-law",
+      "kind": "active-protocol",
+      "status": "active-reference-only",
+      "availability": "reference-only",
+      "supported_actions": [
+        "discover"
+      ],
+      "protocol_owner": "runtime:docs/plans/2026-12-02-skeef-agentic-graphrag-comparative-mvl-v1.md",
+      "evidence_refs": [
+        "studies/skeef-agentic-graphrag-comparative-mvl-v1/interim-result.md"
+      ],
+      "independent_verifier": "active plan owner",
+      "claim_scope": "Active comparative protocol and retained interim diagnostics only.",
+      "limitations": [
+        "Not a terminal result, runnable plugin suite or authorization to change the frozen protocol."
+      ]
+    }
+  ]
+}

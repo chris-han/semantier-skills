@@ -8,6 +8,7 @@ Plugin authoring guidance lives in [docs/derived/semantier-marketplace-plugin-cr
 
 - `skillopt_sleep` — `chris-han/semantier-skills/plugins/skillopt_sleep`
 - `business_answers` — `chris-han/semantier-skills/plugins/business_answers`
+- `skeef` — `chris-han/semantier-skills/plugins/skeef` (historical `skfef` command/tool aliases retained)
 
 - `feishu_meeting_coordinator`
 - `weixin_pc` — `chris-han/semantier-skills/plugins/weixin_pc`

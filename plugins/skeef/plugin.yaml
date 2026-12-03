@@ -1,0 +1,15 @@
+name: skeef
+version: 2.0.0
+description: Semantier Knowledge Engineering Evaluation Framework; portfolio discovery, deterministic preparation and retained-evidence replay.
+author: Semantier
+kind: standalone
+platforms: [windows, linux, macos]
+exact_market_release: false
+provides_tools:
+  - skeef_catalog
+  - skeef_dataset
+  - skeef_prepare_trial
+  - skeef_inspect_artifact
+  - skfef_dataset
+  - skfef_prepare_trial
+  - skfef_inspect_artifact

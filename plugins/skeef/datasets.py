@@ -1,4 +1,4 @@
-"""Install and replay immutable SKFEF datasets in the active Hermes profile."""
+"""Install and replay immutable historical SKEEF/SKFEF dataset packages."""
 import hashlib
 import io
 import json
@@ -125,7 +125,7 @@ def manage_dataset(args, **kwargs):
         return json.dumps({"status": "DATASET_ERROR", "reason": str(exc)})
 
 
-def setup_cli(parser):
+def setup_legacy_cli(parser):
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="Show published dataset versions")
     for action in ("install", "replay"):
