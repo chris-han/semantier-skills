@@ -129,7 +129,7 @@ def main():
         "type": "HERMES_NATIVE_SKILL_DISCOVERY_DIAGNOSTIC",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "model_alias": model, "model_revision": "UNKNOWN", "cost": "UNKNOWN",
-        "reference_ref": PIN, "candidate": "working-tree source v0.1.2",
+        "reference_ref": PIN, "candidate": "working-tree source v0.1.3",
         "scenario": args.scenario,
         "status": "OBSERVED_IF_COMPLETED_NOT_GENERALIZED",
         "records": rows,

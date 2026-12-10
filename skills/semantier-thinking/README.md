@@ -1,4 +1,4 @@
-# Semantier Thinking
+# Semantier Critical Thinking
 
 [简体中文说明 / Chinese README](README.zh-CN.md)
 
@@ -8,8 +8,10 @@ A progressive critical-thinking skill for Semantier and compatible Hermes skill 
 
 **Skill ID (source):** `semantier/semantier/semantier-thinking`  
 **Installed name:** `semantier--semantier-thinking`  
-**Source version:** `0.1.2`  
+**Source version:** `0.1.3`  
 **Author / copyright:** Semantier Technology; see [LICENSE](LICENSE).
+
+The display name changed in v0.1.3; the source path, skill ID and installed name remain stable for upgrades. No new reasoning behavior is claimed.
 
 ## How it works
 

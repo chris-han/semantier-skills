@@ -1,10 +1,10 @@
-# Semantier Thinking — 渐进式思辨技能
+# Semantier Critical Thinking — 渐进式思辨技能
 
 [English README](README.md)
 
-**源码版本：** 0.1.2  
+**源码版本：** 0.1.3  
 **技能标识：** `semantier/semantier/semantier-thinking`  
-**Hermes 安装名称：** `semantier--semantier-thinking`  
+**Hermes 安装名称：** `semantier--semantier-thinking`（保留原安装标识，避免破坏升级）  
 **著作权：** Semantier Technology，详见 [LICENSE](LICENSE)。
 
 这是面向认知、决策、论证与写作的通用思辨技能。它不是“永远质疑”的聊天机器人，也不要求每次都进行冗长的审计；其目标是协助形成**证据可查、推断有据、价值前提清楚且可以随新证据修正**的判断。

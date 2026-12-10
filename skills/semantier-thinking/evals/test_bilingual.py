@@ -67,8 +67,8 @@ class BilingualContractTests(unittest.TestCase):
         base = make_messages(case, "zh", "baseline")
         skill = make_messages(case, "zh", "skill")
         self.assertEqual(base[-1]["content"], skill[-1]["content"])
-        self.assertIn("Semantier Thinking", skill[0]["content"])
-        self.assertNotIn("Semantier Thinking", base[0]["content"])
+        self.assertIn("Semantier Critical Thinking", skill[0]["content"])
+        self.assertNotIn("Semantier Critical Thinking", base[0]["content"])
         self.assertIn("假设", skill[0]["content"])
         self.assertIn('"lead":"none|inquiry', base[1]["content"])
         self.assertNotIn(case["reason"], base[0]["content"] + base[-1]["content"])
@@ -89,7 +89,7 @@ class BilingualContractTests(unittest.TestCase):
         self.assertIn("[简体中文说明 / Chinese README](README.zh-CN.md)", english)
         self.assertIn("[SKILL.md](SKILL.md)", chinese)
         self.assertIn("官方", chinese)
-        self.assertIn("0.1.2", chinese)
+        self.assertIn("0.1.3", chinese)
 
     def test_script_heuristic_has_known_false_negatives(self):
         self.assertEqual(script_heuristic("这是一个需要补充证据的判断。"), "zh")

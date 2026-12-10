@@ -16,7 +16,7 @@ class SkillContractTests(unittest.TestCase):
     def test_source_identity_and_license(self):
         root = (BASE / "SKILL.md").read_text(encoding="utf-8")
         self.assertRegex(root, r"(?m)^name: semantier--semantier-thinking$")
-        self.assertRegex(root, r'(?m)^version: "0\.1\.2"$')
+        self.assertRegex(root, r'(?m)^version: "0\.1\.3"$')
         self.assertIn("Copyright (c) 2026 Semantier Technology", (BASE / "LICENSE").read_text())
         self.assertFalse((BASE / "plugin.yaml").exists(), "ordinary standalone skill must not masquerade as plugin")
 
@@ -96,8 +96,8 @@ class FOLIOAdapterTests(unittest.TestCase):
         s = make_messages(e, "skill")
         self.assertIn("Premises:", b[1]["content"])
         self.assertIn("Ann is q.", b[1]["content"])
-        self.assertNotIn("Semantier Thinking", b[0]["content"])
-        self.assertIn("Semantier Thinking", s[0]["content"])
+        self.assertNotIn("Semantier Critical Thinking", b[0]["content"])
+        self.assertIn("Semantier Critical Thinking", s[0]["content"])
         self.assertIn("Do not use outside world knowledge", s[1]["content"])
 
     def test_gold_not_misreported_as_model_accuracy(self):

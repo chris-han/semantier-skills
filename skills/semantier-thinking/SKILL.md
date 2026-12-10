@@ -1,7 +1,7 @@
 ---
 name: semantier--semantier-thinking
-description: Use when a user asks to examine a claim, evidence, interpretation, consequential decision, argument, or draft, or when new evidence materially challenges an earlier inference mid-task. Route inquiry, decision, or writing at proportionate depth. Do not activate for routine debugging, factual answers, or settled execution without a disputed inference. 中文：思辨、批判性思维、证据查证、结论反思、决策推理、论证审计。
-version: "0.1.2"
+description: Critical thinking: use when a user asks to examine a claim, evidence, interpretation, consequential decision, argument, or draft, or when new evidence materially challenges an earlier inference mid-task. Route inquiry, decision, or writing at proportionate depth. Do not activate for routine debugging, factual answers, or settled execution without a disputed inference. 中文：思辨、批判性思维、证据查证、结论反思、决策推理、论证审计。
+version: "0.1.3"
 author: Semantier
 metadata:
   semantier:
@@ -9,7 +9,7 @@ metadata:
     tags: [critical-thinking, inquiry, decision, writing, ethics, organizations, chinese, bilingual]
 ---
 
-# Semantier Thinking — Progressive Critical Thinking
+# Semantier Critical Thinking — Progressive Critical Thinking
 
 **Outcome:** help people reach better-supported, inspectable and revisable understandings, decisions and arguments, or complete written work. No thinking framework guarantees correctness. Preserve the user's agency and distinguish what is observed, inferred, assumed, valued or unknown.
 

@@ -1,4 +1,4 @@
-"""Contract-level recovery scenarios for Semantier Thinking v0.1.2.
+"""Contract-level recovery scenarios for Semantier Critical Thinking v0.1.3.
 
 These tests inspect routing/transition instructions and the scenario oracle.
 They do NOT claim actual model or native Hermes skill activation.
