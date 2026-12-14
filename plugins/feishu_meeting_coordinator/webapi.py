@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import asyncio
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -396,59 +397,74 @@ async def system_meeting_coordinator_negotiation_start(request: Request):
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
+@contextmanager
+def _open_workflow_read_store(ctx):
+    from agents.corework_execution import pooled_workspace_execution_reads
+    from storage.hosted_postgres import HostedStorageUnavailable
+
+    try:
+        path = meeting_coordinator_store._store_path_for_context(ctx)
+        with pooled_workspace_execution_reads(ctx, path):
+            yield meeting_coordinator_store.store_for_context(ctx)
+    except HostedStorageUnavailable as exc:
+        raise HTTPException(503, "Workspace Meeting owner unavailable") from exc
+    except PermissionError as exc:
+        raise HTTPException(403, "Outside Meeting read scope") from exc
+
+
 @router.get("/system/meeting-coordinator/negotiations")
-async def system_meeting_coordinator_negotiations(request: Request):
+def system_meeting_coordinator_negotiations(request: Request):
     ctx = request_context_from_request(request)
     if not ctx.authenticated:
         raise HTTPException(status_code=401, detail="authentication required")
-    store = meeting_coordinator_store.store_for_context(ctx)
-    return {
-        "ok": True,
-        "negotiations": store.list_operation_negotiations(
-            workspace_id=ctx.workspace_id,
-            limit=100,
-        ),
-    }
+    with _open_workflow_read_store(ctx) as store:
+        return {
+            "ok": True,
+            "negotiations": store.list_operation_negotiations(
+                workspace_id=ctx.workspace_id,
+                limit=100,
+            ),
+        }
 
 
 @router.get("/system/meeting-coordinator/negotiations/{negotiation_id}")
-async def system_meeting_coordinator_negotiation_detail(
+def system_meeting_coordinator_negotiation_detail(
     negotiation_id: str,
     request: Request,
 ):
     ctx = request_context_from_request(request)
     if not ctx.authenticated:
         raise HTTPException(status_code=401, detail="authentication required")
-    store = meeting_coordinator_store.store_for_context(ctx)
-    try:
-        negotiation = store.get_negotiation_for_workspace(
-            negotiation_id,
-            workspace_id=ctx.workspace_id,
-            organization_id=ctx.organization_id,
-        )
-    except KeyError as exc:
-        raise HTTPException(
-            status_code=404, detail="not_found_or_wrong_workspace"
-        ) from exc
-    workflow_execution = None
-    if negotiation.get('workflow_binding_json'):
-        if negotiation.get('organization_id') != ctx.organization_id:
-            raise HTTPException(status_code=404, detail='not_found_or_wrong_workspace')
+    with _open_workflow_read_store(ctx) as store:
         try:
-            workflow_execution = store.read_workflow_execution(negotiation_id)
-        except ValueError as exc:
-            raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return {
-        "ok": True,
-        "workflow_execution": workflow_execution,
-        "negotiation": negotiation,
-        "participants": store.list_negotiation_participants(negotiation_id),
-        "candidate_slots": store.list_candidate_slots(negotiation_id),
-        "votes": store.list_negotiation_votes(negotiation_id),
-        "messages": store.list_negotiation_messages(negotiation_id),
-        "finalize_attempts": store.list_finalize_attempts(negotiation_id),
-        "events": store.list_negotiation_events(negotiation_id),
-    }
+            negotiation = store.get_negotiation_for_workspace(
+                negotiation_id,
+                workspace_id=ctx.workspace_id,
+                organization_id=ctx.organization_id,
+            )
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=404, detail="not_found_or_wrong_workspace"
+            ) from exc
+        workflow_execution = None
+        if negotiation.get('workflow_binding_json'):
+            if negotiation.get('organization_id') != ctx.organization_id:
+                raise HTTPException(status_code=404, detail='not_found_or_wrong_workspace')
+            try:
+                workflow_execution = store.read_workflow_execution(negotiation_id)
+            except ValueError as exc:
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {
+            "ok": True,
+            "workflow_execution": workflow_execution,
+            "negotiation": negotiation,
+            "participants": store.list_negotiation_participants(negotiation_id),
+            "candidate_slots": store.list_candidate_slots(negotiation_id),
+            "votes": store.list_negotiation_votes(negotiation_id),
+            "messages": store.list_negotiation_messages(negotiation_id),
+            "finalize_attempts": store.list_finalize_attempts(negotiation_id),
+            "events": store.list_negotiation_events(negotiation_id),
+        }
 
 
 @router.post("/system/meeting-coordinator/negotiations/{negotiation_id}/run")
