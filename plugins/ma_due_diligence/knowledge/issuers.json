@@ -1,0 +1,182 @@
+{
+  "version": "fy2025.1",
+  "scope": "Semiconductor issuers · independent reports. Identity and activity are summaries. Values pin selected issuer cells, not entire remote documents.",
+  "checked": "2026-12-20",
+  "issuers": [
+    {
+      "id": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "country": "US",
+      "identifier": "CIK 0000097476",
+      "identity": {
+        "title": [
+          "Texas Instruments · 10-K",
+          "德州仪器 · 10-K"
+        ],
+        "locator": "Form 10-K · Cover, Item 1 · FY2025",
+        "note": "Texas Instruments Incorporated · Dallas, Delaware corporation · analog semiconductors and embedded processing.",
+        "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm"
+      },
+      "focus": [
+        "analog",
+        "embedded"
+      ],
+      "period": "2025-12-31",
+      "currency": "USD",
+      "scale": 1000000,
+      "accounts": {
+        "title": [
+          "Texas Instruments · FY2025 results",
+          "德州仪器 · 2025 财年业绩"
+        ],
+        "locator": "Consolidated statements · 2025 column",
+        "note": "USD millions. Cash excludes short-term investments. Debt is current plus noncurrent long-term borrowing.",
+        "url": "https://investor.ti.com/news-releases/news-release-details/ti-reports-q4-2025-and-2025-financial-results-and-shareholder",
+        "date": "2026-01-27",
+        "cells": {
+          "revenue": [
+            "Statement of income",
+            "Revenue",
+            "17,682"
+          ],
+          "cash": [
+            "Balance sheet",
+            "Cash and cash equivalents",
+            "3,225"
+          ],
+          "current_debt": [
+            "Balance sheet",
+            "Current portion of long-term debt",
+            "500"
+          ],
+          "long_debt": [
+            "Balance sheet",
+            "Long-term debt",
+            "13,548"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ADI",
+      "name": "Analog Devices, Inc.",
+      "country": "US",
+      "identifier": "CIK 0000006281",
+      "identity": {
+        "title": [
+          "Analog Devices · 10-K",
+          "亚德诺 · 10-K"
+        ],
+        "locator": "Form 10-K · Cover, Item 1 · FY2025",
+        "note": "Analog Devices, Inc. · Wilmington, Massachusetts · analog and mixed-signal integrated circuits.",
+        "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628125000153/adi-20251101.htm"
+      },
+      "focus": [
+        "analog",
+        "mixed_signal"
+      ],
+      "period": "2025-11-01",
+      "currency": "USD",
+      "scale": 1000,
+      "accounts": {
+        "title": [
+          "Analog Devices · FY2025 results",
+          "亚德诺 · 2025 财年业绩"
+        ],
+        "locator": "Exhibit 99.1 · pp. 7–8 · FY2025 column",
+        "note": "USD thousands. The dash in current debt is normalized to zero. Commercial paper is included separately.",
+        "url": "https://investor.analog.com/static-files/3362df04-da3f-4c85-8523-9e9690375790#page=7",
+        "date": "2025-11-25",
+        "cells": {
+          "revenue": [
+            "p. 7",
+            "Revenue",
+            "11,019,707"
+          ],
+          "cash": [
+            "p. 8",
+            "Cash and cash equivalents",
+            "2,499,406"
+          ],
+          "current_debt": [
+            "p. 8",
+            "Debt, current",
+            "—"
+          ],
+          "paper": [
+            "p. 8",
+            "Commercial paper notes",
+            "446,639"
+          ],
+          "long_debt": [
+            "p. 8",
+            "Long-term debt",
+            "8,145,066"
+          ]
+        }
+      }
+    },
+    {
+      "id": "IFX",
+      "name": "Infineon Technologies AG",
+      "country": "DE",
+      "identifier": "HRB 126492 München",
+      "identity": {
+        "title": [
+          "Infineon · Legal identity",
+          "英飞凌 · 企业登记"
+        ],
+        "locator": "Impressum · Handelsregister",
+        "note": "Infineon Technologies AG · Neubiberg, Germany · Amtsgericht München, HRB 126492.",
+        "url": "https://www.infineon.com/de/legal/imprint"
+      },
+      "focus": [
+        "power"
+      ],
+      "period": "2025-09-30",
+      "currency": "EUR",
+      "scale": 1000000,
+      "business": {
+        "title": [
+          "Infineon · Annual report",
+          "英飞凌 · 年度报告"
+        ],
+        "locator": "FY2025 · pp. 5, 42",
+        "note": "Power semiconductors. Reported gross cash includes financial investments. Availability of these balances for debt service is unverified.",
+        "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf#page=5"
+      },
+      "accounts": {
+        "title": [
+          "Infineon · Financial data",
+          "英飞凌 · 财务数据"
+        ],
+        "locator": "Financial data 2021–2025 · pp. 1–2 · FY2025 column",
+        "note": "EUR millions. Uses reported gross cash, financial debt and issuer-defined EBITDA. Check definitions before comparison.",
+        "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2025/2025-infineon-financial-data-2021-2025-v01-00-en.pdf#page=1",
+        "date": "2025-09-30",
+        "cells": {
+          "revenue": [
+            "p. 1",
+            "Total revenue",
+            "14,662"
+          ],
+          "ebitda": [
+            "p. 1",
+            "EBITDA",
+            "3,453"
+          ],
+          "cash": [
+            "p. 2",
+            "Gross cash position",
+            "2,102"
+          ],
+          "debt": [
+            "p. 2",
+            "Financial debt",
+            "6,829"
+          ]
+        }
+      }
+    }
+  ]
+}

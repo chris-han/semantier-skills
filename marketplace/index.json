@@ -2,6 +2,27 @@
   "source": "static-index",
   "skills": [
     {
+      "id": "chris-han/semantier-skills/plugins/ma_due_diligence",
+      "name": "ma_due_diligence",
+      "version": "0.1.0",
+      "type": "plugin",
+      "path": "plugins/ma_due_diligence",
+      "description": "Compare public cross-border M&A candidates, review supporting evidence and revisit hypothetical investment scenarios.",
+      "author": "Semantier",
+      "category": "Business",
+      "tags": [
+        "M&A",
+        "due diligence",
+        "investment",
+        "跨境并购",
+        "尽职调查"
+      ],
+      "source": "custom-marketplace",
+      "trust_level": "community",
+      "homepage": "https://github.com/chris-han/semantier-skills/tree/main/plugins/ma_due_diligence",
+      "repo": "https://github.com/chris-han/semantier-skills"
+    },
+    {
       "id": "chris-han/semantier-skills/plugins/skillopt_sleep",
       "name": "skillopt_sleep",
       "version": "0.1.1",

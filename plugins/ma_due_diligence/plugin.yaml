@@ -1,0 +1,29 @@
+name: ma_due_diligence
+display_name: M&A due diligence
+version: "0.1.0"
+description: Review public companies and compare hypothetical cross-border acquisitions in a signed Semantier development workspace.
+author: Semantier
+kind: standalone
+platforms: [linux, macos, windows]
+platform_compatibility: [cli, weixin, feishu, api_server, acp]
+webapi:
+  enabled: true
+  module: ma_due_diligence.webapi
+renderer_module:
+  path: desktop/plugin.js
+  sha256: fb60e8fcf00cc68d6a0d5427332e9df42fd8c173692a5e039d2ea8f1bdc8346a
+  sdk_contract: hermes.plugin-sdk.v1
+  labels:
+    en: M&A due diligence
+    zh: 跨境并购尽调
+  routes:
+    - /ma-due-diligence
+capability_contract:
+  schema_version: semantier.plugin_capabilities.v1
+  capabilities:
+    resolve_workflow: controlled
+    execute_workflow: controlled
+    approve: deny
+    admit: deny
+    change_authority_binding: deny
+    release_mutation: deny

@@ -1,0 +1,23 @@
+[
+  {"id":"thesis","area":"mandate","label":["Investment thesis","投资方向"],"initial":"Semiconductors"},
+  {"id":"region","area":"mandate","label":["Geography","目标地区"],"initial":"all","choices":[["all",["United States and Germany","美国和德国"]],["US",["United States","美国"]],["DE",["Germany","德国"]]]},
+  {"id":"focus","area":"mandate","label":["Capability gap","能力缺口"],"initial":"any","choices":[["any",["All semiconductors","所有半导体"]],["analog",["Analog","模拟芯片"]],["power",["Power","功率半导体"]],["embedded",["Embedded processing","嵌入式处理"]],["mixed_signal",["Mixed signal","混合信号"]]]},
+  {"id":"search","area":"mandate","label":["Company or registry ID","企业或注册编号"],"initial":""},
+  {"id":"risk","area":"mandate","label":["Review priority","审阅优先级"],"initial":"cautious","choices":[["cautious",["Reduce exposure","降低风险"]],["growth",["Strategic fit","战略契合度"]]]},
+  {"id":"date","area":"deal","label":["Transaction date","交易日期"],"initial":"2026-12-21","type":"date","min":"2020-10-11","max":"2030-12-31"},
+  {"id":"path","area":"deal","label":["Acquisition path","收购路径"],"initial":"direct","choices":[["direct",["Direct purchase","直接收购"]],["subsidiary",["Wholly owned vehicle","全资子公司收购"]]]},
+  {"id":"pre","area":"deal","label":["Votes before","交易前表决权"],"initial":"0","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"votes","area":"deal","label":["Votes after","交易后表决权"],"initial":"20","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"control","area":"deal","label":["Power over key decisions","重大事项控制权"],"initial":"no","choices":[["unknown",["Unverified","待核实"]],["yes",["Assume yes","假设是"]],["no",["Assume no","假设否"]],["conflict",["Conflicting evidence","证据冲突"]]]},
+  {"id":"rights","area":"deal","label":["Additional rights","附加权利"],"initial":"observer","choices":[["none",["Votes only","仅表决权"]],["observer",["Board seat or observer","董事席位或观察员"]],["technical",["Material nonpublic technical information","重要非公开技术信息"]],["decisions",["Specified substantive decisions","特定实质性决策"]],["unknown",["Unverified","待核实"]]]},
+  {"id":"government","area":"deal","label":["One foreign state in buyer","同一外国政府持有买方表决权"],"initial":"0","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"tid","area":"deal","label":["US · TID business","美国 · TID 企业"],"initial":"unknown","choices":[["unknown",["Unverified","待核实"]],["yes",["Assume yes","假设是"]],["no",["Assume no","假设否"]],["conflict",["Conflicting evidence","证据冲突"]]]},
+  {"id":"technology","area":"deal","label":["US · §401(c) technology and license test","美国 · §401(c) 技术及许可条件"],"initial":"unknown","choices":[["unknown",["Unverified","待核实"]],["yes",["Assume yes","假设是"]],["no",["Assume no","假设否"]],["conflict",["Conflicting evidence","证据冲突"]]]},
+  {"id":"category","area":"deal","label":["Germany · §55a(1) no. 16(a)","德国 · §55a(1) 第 16(a) 项"],"initial":"yes","choices":[["unknown",["Unverified","待核实"]],["yes",["Assume yes","假设是"]],["no",["Assume no","假设否"]],["conflict",["Conflicting evidence","证据冲突"]]]},
+  {"id":"transition","area":"deal","label":["EU · Status on 17 Jan 2028","欧盟 · 2028 年 1 月 17 日状态"],"initial":"new","choices":[["new",["New proposal","新提案"]],["pending",["Already under screening","当日审查中"]],["completed",["Completed by transition","届时已完成"]],["unknown",["Unverified","待核实"]]]},
+  {"id":"price","area":"funding","label":["Enterprise value","企业价值"],"initial":"60000","unit":["millions","百万"],"type":"number","min":0.01,"max":1000000,"step":"0.01"},
+  {"id":"fees","area":"funding","label":["Fees on consideration","按交易对价计费"],"initial":"1","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"equity","area":"funding","label":["New equity","新增权益"],"initial":"30","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"cash","area":"funding","label":["Buyer cash","买方现金"],"initial":"40","unit":"%","type":"number","min":0,"max":100,"step":"0.01"},
+  {"id":"version","area":"evidence","label":["Hypothetical TXN contract","假设的 TXN 合同"],"initial":"base","choices":[["base",["Original","原始协议"]],["draft",["Unsigned amendment","未签署修订"]],["signed",["Signed amendment","已签署修订"]]]}
+]

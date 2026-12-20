@@ -1,0 +1,178 @@
+{
+  "version": "screen.2026-12-20.1",
+  "captured": "2026-12-20T19:31:50Z",
+  "scope": "Curated English summaries. Dates identify the source snapshot or stated application. Official texts govern. No admitted release.",
+  "sources": {
+    "usc": {
+      "title": "50 USC §4565",
+      "version": "OLRC · PL 119-120",
+      "date": "2026-10-07",
+      "url": "https://uscode.house.gov/us/usc/119-118/t50/s4565/",
+      "bytes": 204744,
+      "captured": "2026-12-20T19:14:21.723406+00:00",
+      "sha256": "5769ec6ee349295d470029c4fe9789e22658416ce2882a6effb73bfdda920e40",
+      "spans": [
+        [
+          "§4565(a)(4), (b)",
+          "Review of covered transactions. The parties must separately consider the implementing regulations, exclusions and filing paths."
+        ]
+      ]
+    },
+    "cfius": {
+      "title": "31 CFR Part 800",
+      "version": "eCFR · Title 31",
+      "date": "2026-12-17",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-17/title-31.xml?part=800",
+      "bytes": 298655,
+      "captured": "2026-12-20T19:31:50.596174+00:00",
+      "sha256": "4554a9455e885b682404c81d780afa1e25a395bf2c5138684404e2b20c87311b",
+      "spans": [
+        [
+          "§§800.208, 210",
+          "Direct or indirect power over important decisions can establish control even without a majority. A proposed acquisition capable of giving foreign control of a US business can be covered."
+        ],
+        [
+          "§§800.211, 248",
+          "Since 13 February 2020 the selected non-control path requires a non-excepted foreign investor, unaffiliated TID business and specified technical access, board participation or substantive decision rights. Verify critical technology, listed infrastructure functions or sensitive data."
+        ],
+        [
+          "§§800.244, 401(b)",
+          "On the ordinary corporate path test at least 25% of target votes and at least 49% of investor votes held by governments of one non-excepted foreign state. Parent links count at 100%. General partner cases require separate analysis."
+        ],
+        [
+          "§800.401(c)–(i)",
+          "Check critical technology and required authorization for relevant persons separately. Check exceptions, including eligible license exceptions. A notice can replace the declaration. Ordinary timing is at least 30 days before completion. Check early action and resubmission separately."
+        ]
+      ]
+    },
+    "eu19": {
+      "title": "EU 2019/452",
+      "version": "CELEX 32019R0452",
+      "date": "2020-10-11",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0452",
+      "bytes": 371479,
+      "captured": "2026-12-20T19:13:47.547461+00:00",
+      "sha256": "d72505cd450be1ee080fc4ba124ea080e31a1bb5b2e531e76b51d0711f94e4b7",
+      "spans": [
+        [
+          "Articles 2–4, 17",
+          "Member State mechanisms and cooperation concern security and public order. Critical technologies can matter. The framework does not determine an individual national filing."
+        ]
+      ]
+    },
+    "eu26": {
+      "title": "EU 2026/1386",
+      "version": "CELEX 32026R1386",
+      "date": "2026-07-16",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1386",
+      "bytes": 875272,
+      "captured": "2026-12-20T19:13:48.710462+00:00",
+      "sha256": "8d3c8a61588e714c81c0d498f01e54c80f912ea2aa89aa8f321830dc7f9ba60a",
+      "spans": [
+        [
+          "Article 30(1)–(3)",
+          "The old regulation continues for FDI under screening on 17 January 2028 or completed by that date. For other investments meeting those timing tests the new regime also excludes them, without extending the old FDI definition."
+        ],
+        [
+          "Article 31",
+          "General application starts 17 January 2028. Articles 3(2), 15(2), 18(1)–(6) and (9)–(12), 27–29 apply from 16 July 2026."
+        ]
+      ]
+    },
+    "de55": {
+      "title": "AWV §55",
+      "version": "BGBl. 2026 I Nr. 300",
+      "date": "2026-12-20",
+      "url": "https://www.gesetze-im-internet.de/awv_2013/__55.html",
+      "bytes": 7944,
+      "captured": "2026-12-20T19:13:48.229924+00:00",
+      "sha256": "beb389b3ebaeee9115911c6fed87d88f1ed5f24d317783e64b5b6ddb2cbdf10f",
+      "spans": [
+        [
+          "§55(1)",
+          "German review may reach direct or indirect acquisitions by a non-EU investor. Check equivalence, circumvention and special regimes separately."
+        ]
+      ]
+    },
+    "de55a": {
+      "title": "AWV §55a",
+      "version": "BGBl. 2026 I Nr. 300",
+      "date": "2026-12-20",
+      "url": "https://www.gesetze-im-internet.de/awv_2013/__55a.html",
+      "bytes": 26680,
+      "captured": "2026-12-20T19:13:48.363964+00:00",
+      "sha256": "7c1722749dea01525af94b1b48cdeac8819fc666db17a1480bbee1a85d16191f",
+      "spans": [
+        [
+          "§55a(1) Nr. 16(a)",
+          "Confirm development, manufacture or processing of the specified non-optical circuits or discrete semiconductors. A general industry label does not establish scope."
+        ],
+        [
+          "§55a(4)–(5)",
+          "The immediate acquirer must report a covered acquisition promptly after the binding contract. Check the separate public-offer rule. Atypical control alone under §56(3) is excluded from this reporting test."
+        ]
+      ]
+    },
+    "de56": {
+      "title": "AWV §56",
+      "version": "BGBl. 2026 I Nr. 300",
+      "date": "2026-12-20",
+      "url": "https://www.gesetze-im-internet.de/awv_2013/__56.html",
+      "bytes": 10355,
+      "captured": "2026-12-20T19:13:49.088694+00:00",
+      "sha256": "9d405e2bcb5b8eea9559e125d3bffa91e916f00fab50bc4d2611db0d414d312b",
+      "spans": [
+        [
+          "§56(1) Nr. 2, (2) Nr. 2",
+          "In the selected category, the initial inclusive voting threshold is 20%. After reaching it, further acquisitions are tested at 25%, 40%, 50% and 75%."
+        ],
+        [
+          "§56(3)–(4)",
+          "Check equivalent control through additional rights and attribution of third-party votes, including relevant voting arrangements."
+        ]
+      ]
+    },
+    "de15": {
+      "title": "AWG §15",
+      "version": "BGBl. 2026 I Nr. 27",
+      "date": "2026-12-20",
+      "url": "https://www.gesetze-im-internet.de/awg_2013/__15.html",
+      "bytes": 11892,
+      "captured": "2026-12-20T19:13:49.203521+00:00",
+      "sha256": "9505c53050cab722828d85ddacc6b2f0966ba6a973c3ff81021d68a4395bb270",
+      "spans": [
+        [
+          "§15(2)–(5)",
+          "Check conditional effectiveness, suspension of implementing acts and voting or information restrictions for reportable acquisitions, including statutory exceptions. No clearance evidence is assumed."
+        ]
+      ]
+    },
+    "mandate": {
+      "title": [
+        "Illustrative buyer mandate",
+        "假设的买方投资限制"
+      ],
+      "version": "mandate.v1",
+      "date": "2026-12-20",
+      "spans": [
+        [
+          "§1",
+          "Indicative majority or minority purchase. In millions of each reporting currency assume a separate buyer case with 25,000 cash, 26,000 gross debt and 8,000 EBITDA. No FX, synergies, refinancing or tax adjustments."
+        ],
+        [
+          "§2",
+          "Use at least 20% new equity. Require at least 5,000 buyer cash remaining, total uses at most 20,000 and post-deal net debt no greater than three times positive EBITDA. No change to actual policy."
+        ],
+        [
+          "§3",
+          "Assume identical economic and voting percentages. Purchase the incremental stake. Consolidate 100% of target balances and EBITDA on first control only. No prior control or existing consolidation. Test liquidity without using target cash."
+        ]
+      ],
+      "starting_balance_millions": {
+        "cash": 25000,
+        "gross_debt": 26000,
+        "ebitda": 8000
+      }
+    }
+  }
+}

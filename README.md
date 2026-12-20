@@ -75,6 +75,12 @@ The Evidence-Driven Opportunity Discovery plugin is installable from this reposi
 chris-han/semantier-skills/plugins/evidence_driven_opportunity_discovery
 ```
 
+The M&A Due Diligence plugin uses the signed Semantier development host. Its
+source package includes the bounded evidence pack and a read-side Chat tool.
+The host's application installation supplies the renderer.
+
+`chris-han/semantier-skills/plugins/ma_due_diligence`
+
 The Tender Review Journey plugin is installable from this repository with:
 
 ```text

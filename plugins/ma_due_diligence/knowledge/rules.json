@@ -1,0 +1,36 @@
+{
+  "version": "screen.2026-12-20.1",
+  "competency": "Find triggers for qualified review and test the illustrative financing mandate. Monetary predicates use currency cents, voting and funding shares use basis points.",
+  "rules": [
+  {"id":"us_control","spans":[0],"source":"cfius","label":"Possible foreign control","conditions":[["host","EQ","US"],["control","EQ",true]]},
+  {"id":"us_investment","spans":[1],"source":"cfius","label":"Selected non-control investment","conditions":[["host","EQ","US"],["control","EQ",false],["tid","EQ",true],["rights","IN",["observer","technical","decisions"]],["date","DATE_ON_OR_AFTER","2020-02-13"]]},
+  {"id":"us_state","spans":[2],"source":"cfius","label":"Substantial government interest","conditions":[["host","EQ","US"],["tid","EQ",true],["votes","GE",2500],["government","GE",4900]]},
+  {"id":"us_tech","spans":[3],"source":"cfius","label":"Technology and authorization prong","conditions":[["host","EQ","US"],["tid","EQ",true],["technology","EQ",true]]},
+  {"id":"de_20","spans":[0],"source":"de56","label":"Acquisition reaching 20%","conditions":[["host","EQ","DE"],["category","EQ",true],["pre","LT",2000],["votes","GE",2000]]},
+  {"id":"de_25","spans":[0],"source":"de56","label":"Acquisition reaching 25%","conditions":[["host","EQ","DE"],["category","EQ",true],["pre","LT",2500],["votes","GE",2500]]},
+  {"id":"de_40","spans":[0],"source":"de56","label":"Acquisition reaching 40%","conditions":[["host","EQ","DE"],["category","EQ",true],["pre","LT",4000],["votes","GE",4000]]},
+  {"id":"de_50","spans":[0],"source":"de56","label":"Acquisition reaching 50%","conditions":[["host","EQ","DE"],["category","EQ",true],["pre","LT",5000],["votes","GE",5000]]},
+  {"id":"de_75","spans":[0],"source":"de56","label":"Acquisition reaching 75%","conditions":[["host","EQ","DE"],["category","EQ",true],["pre","LT",7500],["votes","GE",7500]]},
+  {"id":"de_activity","spans":[0],"source":"de55a","label":"Selected semiconductor activity","conditions":[["host","EQ","DE"],["category","EQ",true]]},
+  {"id":"eu_prior","spans":[0],"source":"eu19","label":"Old cooperation framework","conditions":[["date","DATE_ON_OR_AFTER","2020-10-11"],["date","DATE_ON_OR_BEFORE","2028-01-16"]]},
+  {"id":"eu_early","spans":[1],"source":"eu26","label":"Early provisions","conditions":[["date","DATE_ON_OR_AFTER","2026-07-16"]]},
+  {"id":"eu_general","spans":[0, 1],"source":"eu26","label":"New general regime","conditions":[["date","DATE_ON_OR_AFTER","2028-01-17"],["transition","EQ","new"]]},
+  {"id":"eu_saved","spans":[0],"source":"eu26","label":"Legacy FDI preserved","conditions":[["date","DATE_ON_OR_AFTER","2028-01-17"],["transition","IN",["pending","completed"]]]},
+  {"id":"equity_floor","spans":[1],"source":"mandate","label":"Equity portion of financing","conditions":[["equity","GE",2000]]},
+  {"id":"uses_limit","spans":[1],"source":"mandate","label":"Maximum funding in minor units","conditions":[["uses","LE",2000000000000]]},
+  {"id":"reserve","spans":[1],"source":"mandate","label":"Retain minimum cash in minor units","conditions":[["liquidity","GE",500000000000]]},
+  {"id":"leverage","spans":[1],"source":"mandate","label":"Net debt within three times positive EBITDA","conditions":[["net_debt","RATIO_LE",3,"ebitda"]]}
+],
+  "joins": [
+  {"id":"us_control_us_state","all":["us_control","us_state"],"then":"us_state"},
+  {"id":"us_control_us_tech","all":["us_control","us_tech"],"then":"us_tech"},
+  {"id":"us_investment_us_state","all":["us_investment","us_state"],"then":"us_state"},
+  {"id":"us_investment_us_tech","all":["us_investment","us_tech"],"then":"us_tech"},
+  {"id":"de_report_20","all":["de_activity","de_20"],"then":"de_report"},
+  {"id":"de_report_25","all":["de_activity","de_25"],"then":"de_report"},
+  {"id":"de_report_40","all":["de_activity","de_40"],"then":"de_report"},
+  {"id":"de_report_50","all":["de_activity","de_50"],"then":"de_report"},
+  {"id":"de_report_75","all":["de_activity","de_75"],"then":"de_report"},
+  {"id":"within_mandate","all":["equity_floor","uses_limit","reserve","leverage"],"then":"mandate"}
+]
+}

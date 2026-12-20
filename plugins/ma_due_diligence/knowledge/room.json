@@ -1,0 +1,179 @@
+{
+  "version": "consent.1",
+  "authority": "Entirely hypothetical data room. The entity tags select scenarios. No actual issuer is a party to these fictional terms.",
+  "routes": {
+    "agreement": [
+      "consent",
+      "contracts",
+      "transfer_conditions"
+    ],
+    "amendment": [
+      "consent",
+      "contracts",
+      "transfer_conditions"
+    ],
+    "correspondence": [
+      "corroboration",
+      "contracts",
+      "coverage"
+    ],
+    "index": [
+      "completeness",
+      "operations",
+      "coverage"
+    ],
+    "policy": [
+      "custody",
+      "operations",
+      "coverage"
+    ]
+  },
+  "question": [
+    "Does an external transfer of control require written consent?",
+    "向外部买方转让控制权是否需要书面同意？"
+  ],
+  "documents": [
+    {
+      "id": "alpha",
+      "type": "agreement",
+      "scope": "named",
+      "entities": [
+        "TXN"
+      ],
+      "date": "2026-07-01",
+      "spans": [
+        [
+          "p. 2 · §4.2",
+          "The purchaser must obtain written consent before a transfer of control, subject to the exception in §4.3."
+        ],
+        [
+          "p. 3 · §4.3",
+          "Consent is waived only for transfers within the existing seller group."
+        ]
+      ]
+    },
+    {
+      "id": "beta",
+      "type": "agreement",
+      "scope": "named",
+      "entities": [
+        "ADI"
+      ],
+      "date": "2026-06-01",
+      "spans": [
+        [
+          "p. 2 · §4.2",
+          "A transfer of control to an outside buyer requires our written consent."
+        ],
+        [
+          "p. 5 · §4.5",
+          "The requirement excludes reorganizations that leave ultimate ownership unchanged."
+        ]
+      ]
+    },
+    {
+      "id": "revised",
+      "type": "amendment",
+      "scope": "named",
+      "entities": [
+        "TXN"
+      ],
+      "date": "2026-11-01",
+      "spans": [
+        [
+          "p. 1 · §1",
+          "Section 4.2 is replaced. Written consent applies only to transfers of control of assets listed in Schedule A."
+        ],
+        [
+          "p. 2 · §2",
+          "All other provisions, including the group exception in §4.3, remain in effect."
+        ]
+      ],
+      "supersedes": "alpha",
+      "needs": "schedule_a"
+    },
+    {
+      "id": "note",
+      "type": "correspondence",
+      "scope": "named",
+      "entities": [
+        "TXN",
+        "ADI"
+      ],
+      "date": "2026-10-01",
+      "spans": [
+        [
+          "p. 1",
+          "Counsel is checking the two agreements separately."
+        ]
+      ]
+    },
+    {
+      "id": "group",
+      "type": "policy",
+      "scope": "group",
+      "entities": [],
+      "date": "2026-04-01",
+      "spans": [
+        [
+          "p. 1",
+          "The buyer group must keep signed copies of agreements."
+        ]
+      ]
+    },
+    {
+      "id": "unclear",
+      "type": null,
+      "scope": "unresolved",
+      "entities": [],
+      "date": "2026-08-01",
+      "spans": [
+        [
+          "p. 1",
+          "Draft terms. Consent provisions to follow."
+        ]
+      ],
+      "possible": [
+        "agreement",
+        "correspondence"
+      ]
+    },
+    {
+      "id": "index",
+      "type": "index",
+      "scope": "named",
+      "entities": [
+        "IFX"
+      ],
+      "date": "2026-04-01",
+      "spans": [
+        [
+          "p. 1",
+          "No consent contract entry is included in this index."
+        ]
+      ]
+    },
+    {
+      "id": "unread",
+      "type": "correspondence",
+      "scope": "named",
+      "entities": [
+        "IFX"
+      ],
+      "date": "2026-05-01",
+      "spans": [],
+      "unreadable_pages": [
+        1
+      ]
+    },
+    {
+      "id": "locked",
+      "type": "correspondence",
+      "scope": "unresolved",
+      "entities": [],
+      "date": "2026-05-01",
+      "spans": [],
+      "inaccessible": true
+    }
+  ]
+}
