@@ -271,7 +271,7 @@ def _governed_document_ref(path: Path) -> str:
 def _read_born_digital_document_basis(path: Path) -> tuple[str, str, dict[str, Any]]:
     """Delegate binary document extraction to the governed host service boundary."""
     try:
-        from plugins.document_extraction.service import extract_live
+        from semantier.document_extraction.service import extract_live
     except ImportError as exc:
         raise RuntimeError(
             "DOCUMENT_EXTRACTION_CAPABILITY_MISSING: host document_extraction service is required"
