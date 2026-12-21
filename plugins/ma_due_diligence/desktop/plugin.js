@@ -1,6 +1,6 @@
 import { createElement as h, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AllocationPlot, Button, Input, Textarea, getTaskPanes, host, useI18n, useValue,
+  AllocationPlot, PendingComparison, ReviewSummary, useSourceInspection, Button, Input, Textarea, getTaskPanes, host, useI18n, useValue,
   PALETTE_AREA, ROUTES_AREA, SIDEBAR_NAV_AREA,
 } from '@hermes/plugin-sdk'
 
@@ -74,7 +74,7 @@ function Judgment({ review, t, inspect }) {
     ...labels.map(([key, label]) => h('div', { key },
       h('span', { style: secondary }, t(label)), h('p', { style: { whiteSpace: 'pre-wrap' } }, review[key]))),
     inspect ? h('div', null, action(byline, inspect,
-      { size: 'inline', variant: 'textStrong', style: { whiteSpace: 'normal', textAlign: 'left' } })) : brief(byline))
+      { id: 'ma-review-' + review.pin, size: 'inline', variant: 'textStrong', style: { whiteSpace: 'normal', textAlign: 'left' } })) : brief(byline))
 }
 
 function ReviewEditor({ t, record, draft, change, save, disabled, historical }) {
@@ -87,15 +87,17 @@ function ReviewEditor({ t, record, draft, change, save, disabled, historical }) 
   return h('div', { style: stack },
     brief(t('Hypothetical contract exercise', '假设合同演练')),
     h('strong', null, t(record.question)),
-    h('p', null, t('Proposed', '建议意见'), ' · ', t(record.proposal)),
-    record.review && h('div', { style: stack },
-      h('strong', null, pending ? t('Open review', '待核实的审阅') : t('Recorded', '已记录')),
-      h(Judgment, { t, review: record.review })),
-    record.previous && h('details', null,
-      h('summary', { style: { cursor: 'pointer' } }, t('Superseded assessment', '原有审阅已失效')),
-      brief(t('Earlier evidence only. Excluded from this memo.', '仅适用于早期证据，未纳入本次备忘录。')),
-      h(Judgment, { t, review: record.previous })),
-    pending && h('p', { role: 'status' }, t(record.reason)),
+    h(ReviewSummary, {
+      proposal: h('p', null, t('Proposed', '建议意见'), ' · ', t(record.proposal)),
+      judgment: record.review && h('div', { style: stack },
+        h('strong', null, pending ? t('Open review', '待核实的审阅') : t('Recorded', '已记录')),
+        h(Judgment, { t, review: record.review })),
+      previous: record.previous && [
+        h('summary', { key: 'label', style: { cursor: 'pointer' } }, t('Superseded assessment', '原有审阅已失效')),
+        h('p', { key: 'reason', style: secondary }, t('Earlier evidence only. Excluded from this memo.', '仅适用于早期证据，未纳入本次备忘录。')),
+        h(Judgment, { key: 'prior', t, review: record.previous })],
+      status: pending && t(record.reason),
+    }),
     !historical && record.can_review && h('details', { open: pending || undefined },
       h('summary', { style: { cursor: 'pointer', paddingBottom: 8 } }, t('Review this clause', '审阅此条款')),
       h('div', { style: stack },
@@ -258,13 +260,16 @@ export function Diligence({ request, preview = false }) {
   const generation = useRef(0)
   const scroll = useRef(null)
   const positions = useRef({})
+  const frame = useRef(0)
   const retry = useRef(null)
   const active = data?.targets.find(item => item.id === selected) || data?.targets[0]
+  const inspection = useSourceInspection(data?.basis || '', () => scroll.current)
   const record = active?.contract
   const condition = active?.rows.find(row => row.id === conditionId) || active?.rows[0]
   const designing = view === 'design' || (view === 'original' && previous === 'design')
   const selectedSource = sourceId || (designing ? condition?.sources[0] : record?.source)
-  const source = active?.sources.find(item => item.id === selectedSource) || active?.sources[0]
+  const matches = active?.sources.filter(item => item.id === selectedSource)
+  const source = matches?.length === 1 ? matches[0] : null
   const historical = !!data?.historical
   const dirty = !!data && Object.keys(draft).some(k => draft[k] !== data.terms[k])
   const reviewKey = record && [active.id, record.basis, record.review?.at, locale].join('/')
@@ -278,12 +283,14 @@ export function Diligence({ request, preview = false }) {
   const showCanvas = () => panes?.reveal('canvas')
   const position = (id, tab) => tab === 'memo' ? 'memo' : [id, tab].join('/')
   const switchView = (next, id = active?.id, reset = false) => {
+    if (next !== 'original') inspection.discard()
     if (reset) positions.current = {}
     else if (scroll.current) positions.current[position(active?.id, view)] = scroll.current.scrollTop
     if (next === 'design' && view !== 'original') focus(null)
     setView(next)
     showCanvas()
-    requestAnimationFrame(() => {
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => {
       if (!scroll.current) return
       scroll.current.scrollTop = positions.current[position(id, next)] || 0
       scroll.current.focus({ preventScroll: true })
@@ -295,16 +302,27 @@ export function Diligence({ request, preview = false }) {
     switchView(view === 'original' ? 'review' : view, id)
   }
   const inspect = (id, entity = active.id) => {
-    if (view !== 'original') remember(view)
-    choose(entity)
-    if (view === 'design' && !condition?.sources.includes(id)) {
-      const linked = active.rows.find(row => row.sources.includes(id))
-      if (linked) chooseCondition(linked.id)
+    const links = data.targets.find(item => item.id === entity)?.sources.filter(item => item.id === id)
+    if (links?.length !== 1) {
+      fail(t('Source unavailable or ambiguous.', '来源不可用或无法唯一确定。'))
+      return
     }
-    focus(id)
-    switchView('original', entity)
+    inspection.open(links[0].pin, () => {
+      if (view !== 'original') remember(view)
+      choose(entity)
+      if (view === 'design' && !condition?.sources.includes(id)) {
+        const linked = active.rows.find(row => row.sources.includes(id))
+        if (linked) chooseCondition(linked.id)
+      }
+      focus(id)
+      switchView('original', entity)
+    })
   }
-  const back = () => switchView(previous === 'original' ? 'review' : previous)
+  const back = () => inspection.restore(() => {
+    cancelAnimationFrame(frame.current)
+    setView(previous)
+    showCanvas()
+  })
   async function run(action, fields = {}, repeat) {
     const rev = ++generation.current
     wait(true); fail(''); tell('')
@@ -345,7 +363,7 @@ export function Diligence({ request, preview = false }) {
   }
   useEffect(() => {
     run('open')
-    return () => { generation.current++ }
+    return () => { generation.current++; cancelAnimationFrame(frame.current) }
   }, [request])
   const alert = error && h('div', { role: 'alert', style: { ...group, padding: 12 } }, error,
     !retry.current && dirty ? action(t('Edit assumptions', '编辑假设'), () => panes?.reveal('sidebar'))
@@ -398,6 +416,9 @@ export function Diligence({ request, preview = false }) {
     action(t('Show all', '查看全部'), () => run('evaluate', {
       terms: { ...draft, search: '', region: 'all', ...('focus' in draft ? { focus: 'any' } : {}) },
     }), { disabled: busy }))
+  if (!source) return h('div', { style: { ...body, padding: 24 } }, rail,
+    h('p', { role: 'alert' }, t('Source unavailable or ambiguous.', '来源不可用或无法唯一确定。')),
+    action(t('Review', '审阅'), () => select(active.id)))
   const sourceList = active.sources.map(item => option(t(item.title), t(item.locator), item.id === source.id,
     () => inspect(item.id), item.id, busy))
   const inspector = h(panes.Inspector, { revealOnMount: !narrow },
@@ -436,10 +457,10 @@ export function Diligence({ request, preview = false }) {
           h('strong', null, t(row.title)), h('span', null, t(row.status))),
         h('p', null, t(row.detail)),
         h('div', { style: group }, ...row.sources.map(id => action(t(active.sources.find(x => x.id === id).title),
-          () => inspect(id), { key: id, variant: 'textStrong', size: 'inline', style: { whiteSpace: 'normal', textAlign: 'left' } })))))),
+          () => inspect(id), { id: 'ma-row-' + row.id + '-' + id, key: id, variant: 'textStrong', size: 'inline', style: { whiteSpace: 'normal', textAlign: 'left' } })))))),
     section(t('Public financial evidence', '公开财务证据'),
       ...active.facts.map(f => h('div', { key: f.id, style: { ...group, justifyContent: 'space-between' } },
-        t(f.label), action(f.value, () => inspect(f.source), { size: 'inline', variant: 'textStrong' })))),
+        t(f.label), action(f.value, () => inspect(f.source), { id: 'ma-fact-' + f.id, size: 'inline', variant: 'textStrong' })))),
     section(t('Contract coverage', '合同覆盖情况'), h('p', null, t(record.question)), brief(t(record.reason)),
       h(MaterialCoverage, { record, t }), brief(t(active.coverage))),
     brief(t(data.limits)))
@@ -484,7 +505,7 @@ export function Diligence({ request, preview = false }) {
         !data.comparison && brief(t('Save a memo and continue from it to compare two scenarios.', '保存备忘录后，基于该版本继续推演即可对照两个情景。'))),
       section(t('Conditions and open items', '适用条件与待核实事项'),
         ...active.rows.map(row => h('div', { key: row.id },
-          action(t(row.title), () => inspect(row.sources[0]), { variant: 'textStrong', size: 'inline' }),
+          action(t(row.title), () => inspect(row.sources[0]), { id: 'ma-design-' + row.id, variant: 'textStrong', size: 'inline' }),
           ' · ', t(row.status), h('p', null, t(row.detail))))),
       brief(t(data.assurance)), brief(t(data.limits))))
   const memo = h('article', { style: stack },
@@ -509,12 +530,12 @@ export function Diligence({ request, preview = false }) {
         brief(item.identity), h(Ownership, { target: item, t }),
         h('p', null, t(item.summary)),
         ...item.facts.map(f => h('div', { key: f.id }, t(f.label), ' · ',
-          action(f.value, () => inspect(f.source, item.id), { variant: 'textStrong', size: 'inline' }))),
+          action(f.value, () => inspect(f.source, item.id), { id: 'ma-fact-' + item.id + '-' + f.id, variant: 'textStrong', size: 'inline' }))),
         h('details', null,
           h('summary', { style: { cursor: 'pointer' } }, t('Financial and regulatory comparison', '财务与监管比较')),
           h(TermsTable, { active: item, data, t })),
         ...item.rows.map(row => h('p', { key: row.id },
-          action(t(row.title), () => inspect(row.sources[0], item.id), { variant: 'textStrong', size: 'inline' }),
+          action(t(row.title), () => inspect(row.sources[0], item.id), { id: 'ma-row-' + item.id + '-' + row.id, variant: 'textStrong', size: 'inline' }),
           ' · ', h('strong', null, t(row.status)), ' · ', t(row.detail))),
         finding && h('div', { style: stack },
           h('strong', null, t('Reviewed finding · hypothetical', '已审阅结论 · 假设材料')),
@@ -542,8 +563,8 @@ export function Diligence({ request, preview = false }) {
             style: { display: 'block', paddingBlock: 5, boxShadow: view === key && window.hermesDesktop ? 'inset 0 -3px var(--primary)' : 'none' } }, labels[key])))),
       h('strong', { style: { ...secondary, overflowWrap: 'anywhere' } }, active.id + ' · ' + t(historical ? ['Saved scenario', '已保存情景'] : ['Hypothetical', '假设交易']))),
     alert,
-    dirty && h('div', { role: 'status', style: header }, t('Edits pending. Displayed results use the previous inputs.', '更改待比较，当前显示的是上次结果。'),
-      view !== 'design' && action(t('Compare', '比较'), evaluate, { disabled: busy })),
+    h(PendingComparison, { pending: dirty }, h('div', { style: header }, t('Edits pending. Displayed results use the previous inputs.', '更改待比较，当前显示的是上次结果。'),
+      view !== 'design' && action(t('Compare', '比较'), evaluate, { disabled: busy }))),
     h('main', { tabIndex: -1, ref: scroll, onKeyDown: e => { if (e.key === 'Escape' && view === 'original') { e.stopPropagation(); back() } },
       style: { flex: '1 1 auto', overflowY: 'auto', minHeight: 0, padding: '10px 18px 20px' } },
     h('div', { style: { width: '100%', maxWidth: 910, margin: 'auto' } }, pages[view])),

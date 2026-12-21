@@ -11,7 +11,7 @@ webapi:
   module: ma_due_diligence.webapi
 renderer_module:
   path: desktop/plugin.js
-  sha256: fb60e8fcf00cc68d6a0d5427332e9df42fd8c173692a5e039d2ea8f1bdc8346a
+  sha256: 1dc10f47ca545f29b17cf421956234286335980367582a916fe051a47506adb6
   sdk_contract: hermes.plugin-sdk.v1
   labels:
     en: M&A due diligence
