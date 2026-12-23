@@ -462,6 +462,105 @@ def test_owner_turn_is_read_only_and_pinned_to_route_and_both_messages(tmp_path,
     compile(prepare(site, QUERY, "owner", action="read_turn", turn_sha256=pin), "<read_turn>", "exec")
 
 
+def test_doubao_stream_position_is_pending_until_a_real_message_id():
+    before = page("doubao")
+    after = page("doubao", answered=True)
+    pending = deepcopy(after)
+    pending["turns"][1]["id"] = "assistant:position-1"
+    first = observe.bind("doubao", QUERY, before, pending)
+    assert first == {"path": "/chat/12345", "user": "user1", "assistant": None}
+    assert not observe.completed(pending, first)
+    final = observe.bind("doubao", QUERY, before, after, first)
+    assert observe.completed(after, final)
+    assert observe.bind("doubao", QUERY, before, pending, final) is None
+    changed = deepcopy(after)
+    changed["turns"][1]["id"] = "different"
+    assert observe.bind("doubao", QUERY, before, changed, final) is None
+    pending["turns"][0]["id"] = "user:position-0"
+    assert observe.bind("doubao", QUERY, before, pending) is None
+
+
+def test_doubao_pair_pin_cannot_supply_a_missing_checkpoint_identity():
+    before = page("doubao")
+    final = page("doubao", answered=True)
+    binding = observe.bind("doubao", QUERY, before, final)
+    pin = observe.pair_digest(binding)
+    for field in ("path", "user"):
+        damaged = dict(binding, **{field: ""})
+        assert observe.bind("doubao", QUERY, before, final, damaged, turn_sha256=pin) is None
+
+
+def test_doubao_provisional_checkpoint_needs_original_pair_to_resume(tmp_path, monkeypatch, capsys):
+    import base64
+    import time
+
+    monkeypatch.setenv("BH_AGENT_WORKSPACE", str(tmp_path))
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    monkeypatch.setattr(time, "monotonic", lambda counter=iter(range(2000)): next(counter))
+    directory = tmp_path / "observation-registered"
+    directory.mkdir()
+    request = dict(
+        platform="doubao", action="resume", query=QUERY, request_id="registered", collector_sha256="c" * 64
+    )
+    observe.claim(directory, request, page("doubao"))
+    checkpoint = directory / "binding.json"
+    original = dict(path="/chat/12345", user="user1", assistant="assistant:position-1")
+    checkpoint.write_text(json.dumps(original))
+    reservation = (directory / "submission.json").read_bytes()
+    final = dict(
+        page("doubao", answered=True),
+        markers=[],
+        panel=[],
+        panelUnavailable=False,
+        clip=dict(x=2, y=2, width=160, height=56, scale=1),
+    )
+    pair = observe.fingerprint("/chat/12345\nuser1\nreply1")
+
+    def cdp(method, **params):
+        if method == "Page.bringToFront":
+            return {}
+        if method == "Page.captureScreenshot":
+            return {"data": base64.b64encode(b"image").decode()}
+        assert method == "Runtime.evaluate"
+        return {
+            "result": {
+                "value": "https://www.doubao.com/chat/12345"
+                if params["expression"] == "location.href"
+                else final
+            }
+        }
+
+    def run():
+        observe.observe(request, "reader", cdp, lambda *_: pytest.fail("Unexpected click"))
+        return json.loads(capsys.readouterr().out)
+
+    assert run()["status"] == "uncertain"
+    request.update(turn_sha256="f" * 64)
+    assert run()["status"] == "uncertain"
+    request.update(turn_sha256=pair)
+    for missing in ("user", "path", "assistant"):
+        checkpoint.write_text(json.dumps({key: value for key, value in original.items() if key != missing}))
+        with pytest.raises(ValueError, match="Incomplete turn checkpoint"):
+            run()
+    for changed in ({"path": "/chat/other"}, {"user": "other"}, {"assistant": "real-reply"}):
+        checkpoint.write_text(json.dumps(original | changed))
+        assert run()["status"] == "uncertain"
+    checkpoint.write_text(json.dumps(original))
+    assert run()["status"] == "complete"
+    item = json.loads((directory / "observation.txt").read_bytes())
+    assert item["submission"] == "confirmed" and item["turn_sha256"] == pair
+    assert json.loads(checkpoint.read_bytes()) == original
+    assert (directory / "submission.json").read_bytes() == reservation
+    assert run()["submission"] == "retained"
+    request.update(turn_sha256="e" * 64)
+    with pytest.raises(ValueError):
+        run()
+    assert pair in prepare("doubao", QUERY, "registered", action="resume", turn_sha256=pair)
+    for action, site in (("collect", "doubao"), ("resume", "kimi"), ("pause", "doubao")):
+        with pytest.raises(ValueError):
+            prepare(site, QUERY, "registered", action=action, turn_sha256=pair)
+
+
 def test_visible_redirect_destination_must_match_the_displayed_link():
     marker = dict(
         marker="https://example.org/a",

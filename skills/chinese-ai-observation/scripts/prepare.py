@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from observe import ACTIONS, SITES, fingerprint
+from observe import ACTIONS, SITES, fingerprint, validate_turn_pin
 
 
 def prepare(site, query, request_id, *, action="inspect", turn_sha256=None):
@@ -24,12 +24,9 @@ def prepare(site, query, request_id, *, action="inspect", turn_sha256=None):
         action=action,
         collector_sha256=fingerprint(source + page),
     )
-    if action == "read_turn":
-        if site != "doubao" or not re.fullmatch(r"[0-9a-f]{64}", turn_sha256 or ""):
-            raise ValueError("A visible Doubao conversation and message pair digest are required")
+    validate_turn_pin(site, action, turn_sha256)
+    if turn_sha256 is not None:
         request["turn_sha256"] = turn_sha256
-    elif turn_sha256 is not None:
-        raise ValueError("A pinned existing turn is read-only")
     return source + "\n" + f"observe({request!r}, {page!r}, cdp, click_at_xy)\n"
 
 

@@ -1,7 +1,7 @@
 ---
 name: semantier--chinese-ai-observation
 description: Observe one authorized Doubao, Tencent Yuanbao, DeepSeek, domestic Qianwen or Kimi answer and distinguish inline citations from source-panel listings.
-version: "0.1.0"
+version: "0.1.1"
 metadata:
   hermes:
     tags: [browser, evidence, citations]
@@ -21,6 +21,8 @@ Use for a bounded, attributable sample from a selected product's visible chat. T
 ## Recover and check
 
 - `resume` observes a reservation. On a fresh owned tab it can reopen the already confirmed product route. `review` takes an additional read of the bound answer and preserves the original observation. Both actions leave the composer untouched.
+- Doubao can show a reply shell before assigning its message ID. If an older checkpoint retained that placeholder, use `resume --turn-sha256 <digest>` only with the original submitting session's independent evidence of both permanent IDs and the exact route. Keep the checkpoint intact. A later text match cannot supply a missing identity.
+  <!-- runtime-owner: TOOL; invariant-class: EXPLAINED_AND_ENFORCED; enforced-by: scripts/observe.py::bind -->
 - `finish_draft` is for an authorized request whose send control was unavailable. It requires a matching unsent event and the unchanged exact draft. The script rejects an unbound draft. `pause` is a DEVELOPMENT exercise that submits once and stops after confirmation.
 - Treat a lost result or unclear send as uncertain. Recheck the visible turn and receipt. Preserve the original reservation. If the sending call could not bind a conversation, matching text in a later chat is insufficient. A deliberate new sample requires its own authorized identity.
 - For a Doubao turn already submitted by the browser owner, use a separate **read-only** observation. Pin the visible conversation and both message IDs as described in [README.md](README.md). Choose `read_turn` with that digest on the same page. Preserve the origin as `owner_submitted`. Keep any earlier uncertain agent requests separate.

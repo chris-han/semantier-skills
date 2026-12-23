@@ -23,7 +23,9 @@ Use the first JSON object with the registered `browser_exec` tool and check the 
 
 The send reservation is exclusive in the signed browser workspace. A repeat invocation with an existing reservation reads state. It cannot click send again. This applies within that session and request identity. A new ID or a new session starts a different sample. Never change either to recover a lost response. An uncertain submission stays unresolved until the original turn can be identified. The recovery actions and their limits are in [SKILL.md](SKILL.md).
 
-## Observe an owner-submitted Doubao exchange
+## Verify a Doubao turn
+
+For an agent submission, the collector waits for a permanent reply ID. An older checkpoint may contain `assistant:position-1` for the empty reply shell. Recover it only when a separate inspection during the submitting call recorded the exact permanent pair. Compute the digest as described below. Run `--action resume --turn-sha256 <digest>` in the original signed session with the existing request ID and exact query. This read-only action preserves the reservation, checkpoint and origin. A changed route, user message or permanent reply ID cannot be substituted. Without the original evidence retain the uncertain disposition.
 
 If the browser owner already submitted the exact question, inspect the selected chat through the existing Browser Tool. Identify the unique visible prompt, the adjacent reply and their rendered message IDs. Keep the IDs and path private. Compute SHA-256 over the UTF-8 conversation pathname without its trailing slash, `user:<user-message-id>` and `assistant:<reply-message-id>`, separated by single LF bytes, with no final newline. Use `--action read_turn --turn-sha256 <digest>` on the already selected tab with a separate observation identity. This action never types, submits or navigates. It rejects duplicate matches, positional placeholders and changes to either message or the route. Inspect the full answer independently. This proves collection of the owner’s turn. It cannot resolve a previously uncertain send.
 

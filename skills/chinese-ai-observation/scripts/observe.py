@@ -67,12 +67,32 @@ def precondition(site, state):
     return None
 
 
+def validate_turn_pin(site, action, pin):
+    if pin is None and action != "read_turn":
+        return
+    if (
+        site != "doubao"
+        or action not in {"read_turn", "resume"}
+        or not isinstance(pin, str)
+        or not re.fullmatch("[0-9a-f]{64}", pin)
+    ):
+        raise ValueError("Invalid read-only turn pin")
+
+
+def pair_digest(binding):
+    return fingerprint("\n".join(binding[k] for k in ("path", "user", "assistant")))
+
+
 def bind(site, query, before, after, previous=None, *, turn_sha256=None):
-    """Bind a fresh submission, or verify an independently pinned owner-submitted pair."""
-    if turn_sha256 is not None:
-        if site != "doubao" or before is not None:
+    """Bind a fresh submission or verify an existing turn without sending."""
+    if before is None:
+        if site != "doubao" or turn_sha256 is None:
             return None
-    elif before is None or precondition(site, before):
+    elif precondition(site, before):
+        return None
+    elif turn_sha256 is not None and (site != "doubao" or not previous):
+        return None
+    if previous is not None and (not previous.get("path") or not previous.get("user")):
         return None
     if access(site, after) or after.get("draft"):
         return None
@@ -93,13 +113,20 @@ def bind(site, query, before, after, previous=None, *, turn_sha256=None):
     if any(t.get("id") in ids for t in turns):
         return None
     current = {"path": route, "user": user["id"], "assistant": turns[-1]["id"] if len(turns) == 2 else None}
-    if turn_sha256 is not None:
-        pair = [current["user"], current["assistant"]]
-        if (
-            any(not key or ":position-" in key for key in pair)
-            or fingerprint("\n".join([route, *pair])) != turn_sha256
-        ):
+    if site == "doubao":
+        if ":position-" in current["user"]:
             return None
+        # Doubao renders a streaming reply shell before exposing its message ID.
+        # The shell has no durable identity and cannot constitute a complete turn.
+        if ":position-" in (current["assistant"] or ""):
+            current["assistant"] = None
+    if turn_sha256 is not None:
+        if not current["assistant"] or pair_digest(current) != turn_sha256:
+            return None
+        # A recorded placeholder can resolve only against the independently
+        # witnessed pair. Never replace a real reply ID or relax route/user checks.
+        if previous and previous.get("assistant") == "assistant:position-1":
+            previous = {**previous, "assistant": None}
     if previous and any(previous.get(k) and previous[k] != value for k, value in current.items()):
         return None
     return current
@@ -313,10 +340,7 @@ def observe(request, page, cdp, click_at_xy):
         raise ValueError("Unknown observation action")
     owner = action == "read_turn"
     turn_sha256 = request.get("turn_sha256")
-    if owner != (turn_sha256 is not None) or (
-        owner and (site != "doubao" or not re.fullmatch("[0-9a-f]{64}", turn_sha256))
-    ):
-        raise ValueError("Invalid read-only target")
+    validate_turn_pin(site, action, turn_sha256)
     directory = Path(os.environ["BH_AGENT_WORKSPACE"]) / ("observation-" + request["request_id"])
     if directory.is_symlink():
         raise ValueError("Invalid observation directory")
@@ -526,6 +550,8 @@ def observe(request, page, cdp, click_at_xy):
                 cached.get(key) != request[key] for key in ("request_id", "platform", "query")
             ) or cached.get("answer_sha256") != fingerprint(cached["answer"]):
                 raise ValueError("Invalid previous observation")
+            if turn_sha256 is not None and cached.get("turn_sha256") != turn_sha256:
+                raise ValueError("Different retained turn")
         if result.exists() and action == "review":
             prior = cached
             record["prior_observation_sha256"] = hashlib.sha256(result.read_bytes()).hexdigest()
@@ -544,9 +570,18 @@ def observe(request, page, cdp, click_at_xy):
                 )
             )
             return
+        if prior and site == "doubao":
+            turn_sha256 = prior.get("turn_sha256")
         if checkpoint.exists():
             binding = json.loads(checkpoint.read_text(encoding="utf-8"))
-            if binding and not binding.get("assistant"):
+            if (
+                not isinstance(binding, dict)
+                or not binding.get("path")
+                or not binding.get("user")
+                or "assistant" not in binding
+            ):
+                raise ValueError("Incomplete turn checkpoint")
+            if not binding["assistant"]:
                 # A user-only checkpoint can precede the first reply. A later
                 # interruption already records that reply in the original event.
                 for saved in events(directory, request):
@@ -767,6 +802,8 @@ def observe(request, page, cdp, click_at_xy):
                 return report("interrupted", "answer_changed")
             current["panelUnavailable"] = not current["panel"]
             state = current
+        if site == "doubao":
+            record["turn_sha256"] = pair_digest(binding)
         answer = lines(state["turns"][-1]["text"])
         if prior:
             if (
