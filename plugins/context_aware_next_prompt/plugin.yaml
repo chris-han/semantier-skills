@@ -1,0 +1,24 @@
+name: context_aware_next_prompt
+display_name: Context-aware Next Prompt
+version: "0.1.0"
+manifest_version: 2
+api_version: 1
+description: Optional one-at-a-time editable next prompt from bounded current dialogue and eligible project graph.
+author: Semantier (adapted from soymarketing)
+license: MIT
+kind: standalone
+platforms: [linux, macos, windows]
+platform_compatibility: [api_server, desktop]
+provides_hooks: [post_llm_call]
+provides_tools: []
+webapi:
+  enabled: true
+  module: context_aware_next_prompt.webapi
+renderer_module:
+  path: desktop/plugin.js
+  sha256: d27a42adb6d91bd90d1154fd12c783abe8760e9d29f43190b8cf2e1bc3b15a18
+  sdk_contract: hermes.plugin-sdk.v1
+  labels:
+    en: Context-aware Next Prompt
+    zh: 智能后续提示
+  contribution_routes: [/chat]

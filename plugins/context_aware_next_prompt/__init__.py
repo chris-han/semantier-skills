@@ -1,0 +1,67 @@
+"""Native optional Next-Prompt hook adapted from soymarketing v0.3.0 (MIT)."""
+from pathlib import Path
+import logging
+
+from agent.memory_provider import spawn_context_thread
+
+_log = logging.getLogger(__name__)
+
+
+def register(ctx):
+    from agents.context_aware_next_prompt import (
+        claim, finish, enabled, local_rows, _current_pair, _key, model_messages,
+    )
+    from services.context_aware_next_prompt import bounded_dialogue, parse_suggestion
+    from hermes_constants import get_hermes_home
+
+    home = Path(get_hermes_home()).resolve()
+    task = "context_aware_next_prompt"
+    ctx.register_auxiliary_task(task, display_name="Context-aware Next Prompt",
+        description="One optional editable next-prompt recommendation")
+    unloaded = False
+
+    def generate(session_id, expected_user, expected_assistant, expected_row, dialogue):
+        if unloaded or not enabled(home):
+            return
+        pair = _current_pair(local_rows(home, session_id))
+        if not pair or pair[0].get("id") != expected_row or pair[0]["content"] != expected_user or pair[1]["content"] != expected_assistant:
+            return
+        generation = claim(home, session_id, pair[1])
+        if generation is None:
+            return
+        try:
+            result = ctx.llm.complete(messages=model_messages(dialogue), task=task,
+                purpose="next-prompt suggestion", max_tokens=120, temperature=0.2)
+            text = parse_suggestion(getattr(result, "text", None))
+            current = _current_pair(local_rows(home, session_id))
+            if not unloaded and enabled(home) and current and _key(session_id,current[1]) == generation:
+                finish(home, generation, text, basis={"kind":"recent"})
+        except Exception as exc:
+            _log.info("Next-Prompt unavailable category=%s",type(exc).__name__)
+            finish(home,generation,None)
+
+    def post(**kwargs):
+        if unloaded or kwargs.get("completed_success") is not True or (kwargs.get("platform") or "") not in {"desktop","api_server","tui",""}:
+            return
+        author = kwargs.get("turn_author") or {}
+        if author.get("is_bot") or str(author.get("id","")).startswith("bot:"):
+            return
+        session = kwargs.get("session_id")
+        current = kwargs.get("user_message")
+        answer = kwargs.get("assistant_response")
+        history = kwargs.get("conversation_history") or []
+        dialogue = bounded_dialogue(history,answer,current)
+        raw = next((m for m in reversed(history[-20:]) if m.get("role") == "user"),None)
+        row_id = (raw or {}).get("_row_id") or (raw or {}).get("id")
+        if not session or dialogue is None or not row_id:
+            return
+        # Native persistence is authoritative: no caller language/role-only inference.
+        spawn_context_thread(generate,name="context-aware-next-prompt",
+          args=(session,current,answer,row_id,dialogue)).start()
+
+    def dispose():
+        nonlocal unloaded
+        unloaded = True
+
+    ctx.register_hook("post_llm_call", post)
+    ctx.on_unload(dispose)
