@@ -19,6 +19,10 @@ def suggestion(request:Request,response:Response,body:dict):
     response.headers["Cache-Control"]="no-store"
     try:
         session,dismiss = validate_request(body)
+        # The shared browser uses the public stored-session locator. Reuse
+        # the exact native scoped SessionDB key owner; no transport alias lookup.
+        from agents.webapi.session_routes import _scoped_pg_session_id
+        session = _scoped_pg_session_id(ctx,session)
         return {"suggestion":read_or_dismiss(ctx.hermes_home,session,read_rows(ctx,session),dismiss=dismiss)}
     except (PermissionError,KeyError):
         raise HTTPException(404,"Current owned conversation unavailable") from None
