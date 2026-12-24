@@ -81,8 +81,18 @@ export default {
       until = Date.now()+35000
       void read(generation)
     }
-    // Clear immediately on model change. Only the next actual human turn can generate.
-    const modelChanged = () => { ++epoch; cancelTimer(); clear() }
+    // The shared model atom first hydrates from an empty slug on a cold
+    // browser. That is not a model switch and must not cancel an in-flight
+    // owner-bound read. Once a concrete model is observed, any transition
+    // away invalidates the old hint, including an intermediate empty slug.
+    let lastModel = host.state.model.get()
+    const modelChanged = () => {
+      const next = host.state.model.get()
+      if (!lastModel) { lastModel = next; return }
+      if (next === lastModel) return
+      if (next) lastModel = next
+      ++epoch; cancelTimer(); clear()
+    }
     const unbind = [
       host.state.focusedStoredSessionId.listen(changed),
       host.state.focusedSessionId.listen(changed),
