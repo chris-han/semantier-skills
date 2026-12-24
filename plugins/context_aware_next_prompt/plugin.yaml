@@ -16,7 +16,7 @@ webapi:
   module: context_aware_next_prompt.webapi
 renderer_module:
   path: desktop/plugin.js
-  sha256: 63972af33279682c2b8c33feac83d0bd30e201959c78ad72f8c1940c885e6efc
+  sha256: 2752439ab5a20ba71b7cfae610c4c37151308ee4c3747a1f45f591b8968ea30b
   sdk_contract: hermes.plugin-sdk.v1
   labels:
     en: Context-aware Next Prompt

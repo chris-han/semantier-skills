@@ -1,0 +1,11 @@
+{
+  "name": "context_aware_next_prompt",
+  "label": "Context-aware Next Prompt",
+  "description": "Native API for an optional shared Composer hint; no separate dashboard panel.",
+  "version": "0.1.0",
+  "tab": {
+    "hidden": true
+  },
+  "entry": null,
+  "api": "plugin_api.py"
+}

@@ -69,7 +69,7 @@ export default {
         if (stopped || generation !== epoch || key(owner()) !== key(bound) || host.state.busy.get()) return
         display(response?.suggestion,bound)
         if (response?.suggestion) return
-      } catch { clear(); return }
+      } catch { clear() }
       if (Date.now() < until && !stopped && generation === epoch) {
         cancelTimer = ctx.setTimeout(()=>void read(generation),1500)
       }
@@ -85,6 +85,7 @@ export default {
     const modelChanged = () => { ++epoch; cancelTimer(); clear() }
     const unbind = [
       host.state.focusedStoredSessionId.listen(changed),
+      host.state.focusedSessionId.listen(changed),
       host.state.focusedSessionOwner.listen(changed),
       host.state.busy.listen(changed),
       host.state.model.listen(modelChanged)
