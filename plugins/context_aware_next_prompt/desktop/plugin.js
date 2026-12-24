@@ -6,7 +6,9 @@ import { host } from '@hermes/plugin-sdk'
 
 const ID = 'context_aware_next_prompt'
 export default {
-  id: ID, name: 'Context-aware Next Prompt', defaultEnabled: false,
+  // Native unified-package root caps the desktop half to off until explicit opt-in.
+  // Signed Workspace publication already requires this profile's explicit agent opt-in.
+  id: ID, name: 'Context-aware Next Prompt', defaultEnabled: true,
   register(ctx) {
     ctx.i18n.register({
       en: {accept:'Tab to accept',dismiss:'Dismiss suggestion'},
