@@ -339,7 +339,9 @@
       "trust_level": "community",
       "homepage": "https://github.com/chris-han/semantier-skills/tree/main/plugins/context_aware_next_prompt",
       "repo": "https://github.com/chris-han/semantier-skills",
-      "license": "MIT"
+      "license": "MIT",
+      "package_ref": "b13c3862035d60bb7b5291ee261f76c35a47f796",
+      "content_hash": "sha256:0d7786be2afbf79a444e9232a9bdcf8720bc6c92e80a13666f061db051469294"
     }
   ],
   "agent_profiles": [
