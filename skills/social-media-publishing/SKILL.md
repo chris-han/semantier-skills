@@ -1,7 +1,7 @@
 ---
 name: semantier--social-media-publishing
 description: Prepare a user-authorized Word article as one nonpublic, verified draft in the selected social publishing account; compare the exact artifact and reopened draft. Never publish or send.
-version: "0.1.0"
+version: "0.1.1"
 metadata:
   hermes:
     tags: [publishing, evidence, browser]
@@ -20,16 +20,15 @@ Use only when the user wants a specific document prepared for a selected publish
 
 ## Prepare, reserve, verify
 
-Before any external effect use the actual native tool description and the current signed Browser. The full draft-only path must expose owner-bound source pinning, native Word input, independently verified preview, separate durable draft save reservation/control and cold readback. If any of those are absent, stop before import. Never treat a file-input delivery receipt as a draft. The current development seam may expose only read-only `pin_word` and `import_word`: that is not permission to perform a real draft. Once the complete qualified path exists, use `pin_word` to resolve the user-confirmed project-relative file plus exact approved SHA-256 and byte length. The returned `word_input` is an owner-issued file/task revision pin; do not invent the project epoch or a raw filesystem path. Send precisely that unchanged pin to the existing selected native import only after full flow qualification.
+Before any external effect, verify the installed signed native tool path actually offers all of the following operations under its current authorized owner. A source/component test is not sufficient. Reconcile the current native account's independent listing read-only by the exact approved article title before opening a new editor. A matching draft, competing editor, missing scope or unknown provenance means stop/reconcile; do not create another.
 
+1. Use `drive_preview: pin_word` read-only with `word_source`: the user-confirmed target account, project-relative .docx path, exact approved SHA-256 and byte length. Retain the returned `word_input` unchanged. Never invent artifact/task revisions, use native absolute paths, or derive authorization from the model.
+2. Only with the full qualified signed path and exact fresh target selected, use `import_word` with that pin. Follow the existing one-shot native approval for the exact import (once or deny); no generic selector, click, paste, external browser, or file path. A delivered input or auto-populated composer is not a saved draft.
+3. Run `verify_word_preview` with the same pin. It must compare the actual title, complete normalized body, headings, table, and essential images with the source. If anything is unsupported, ambiguous or lost, stop before save. Require the actual verified same-account editor and separate one-shot authorization/reservation, then `save_word_draft` at most once. Never publish, group-send or schedule.
+4. Whether save reports success or its outcome is uncertain, use only read-only reconciliation: `open_word_draft_listing` (a visible same-account native link), `observe_word_draft_listing` (one uniquely matching durable draft), `open_verified_word_draft` (the exact observed native link), and `verify_word_draft_readback` (cold original-versus-draft comparison). Each uses that same `word_input`. Do not fabricate links, identities or receipt evidence. If the exact link/list is missing or ambiguous, return SAVE_UNKNOWN/PARTIAL; no second dispatch, new attempt, or manual fallback.
 
-1. Inspect available native Word import and the signed artifact-to-file-input capability. If either is missing, return BLOCKED with the observed gap. Do not replace Word import with Markdown/HTML paste or independent browser tooling. A direct path or a hash supplied by the model is not an artifact authorization.
-2. Verify full preview title and body, headings, table and picture against the exact document; retain any format-loss distinction. Proceed only with the same confirmed destination and separate native **save draft** control. Never use a publish/group-send/submit-for-review control.
-3. The existing operation owner atomically reserves exactly one save for that same request before the effect. A lost result, existing reservation, uncertain save or verified prior receipt is readback-only. Do not invent a new request to retry.
-4. Independently open the saved listing in the same managed account and reopen that exact durable draft. Compare full normalized title/body, headings, table and essential image witnesses. Missing durable identity or failed cold readback is PARTIAL / SAVE_UNKNOWN, never success.
-
-Return the actual scoped draft identity, verified article title/revision, readback witness and remaining human publication step. Retain sensitive URLs or related account data only inside the authorized evidence boundary.
+Return the actual scoped durable draft identity, verified article title/revision and readback witness only if observed. Retain sensitive URLs and account evidence only inside the authorized evidence boundary. Publication remains a human decision outside this Skill.
 
 ## Capability availability
 
-A development source recipe is not a production upload capability. Do not activate a write merely because this Skill is found. If the existing selected-target FileX/native file-input owner cannot provide its exact validated bridge and operation reservation, **stop before any import or other external state effect**.
+A development source recipe is not a production upload capability. The complete candidate remains off by default until real signed isolated DEV qualification and governed release acceptance. Do not enable or ask for a hidden qualification flag, invent permissions, or activate a write merely because this Skill is found. If the current signed selected-target FileX/native owner cannot provide the full independently qualified chain with its actual one-shot reservation, **stop before any import or other external state effect**.
