@@ -23,6 +23,7 @@ Plugin authoring guidance lives in [docs/derived/semantier-marketplace-plugin-cr
 Each standalone package under `skills/**/` must keep a human-facing `README.md` next to the loader-facing `SKILL.md`. The README explains scope, entry points, tests, license/attribution and verified release status; the SKILL.md remains the concise agent execution contract.
 
 - [Chinese AI product observation](skills/chinese-ai-observation/README.md) collects one answer and its visible citations through the managed Hermes Browser Tool. DEVELOPMENT source candidate.
+- [Social media publishing](skills/social-media-publishing/README.md) prepares one exact, nonpublic document draft through the existing selected native Browser. DEVELOPMENT source candidate; full live draft UAT not yet qualified.
 - [Semantier Visualization Design](skills/visualization-design/README.md) guides view selection, directed argument maps, analytical charts and Asimov workbench review. Local source candidate.
 - [Semantier Critical Thinking](skills/semantier-thinking/README.md) — progressive inquiry, decision, writing, ethics and organizational reasoning.
 - [Semantier Creative Thinking](skills/semantier-creative-thinking/README.md) — marketing creativity, value abstraction and audience experience mapping (source candidate; scientific creativity is out of scope).
