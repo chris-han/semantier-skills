@@ -93,3 +93,4 @@ def register(ctx):
 
     ctx.register_hook("post_llm_call", post)
     ctx.on_unload(dispose)
+    _log.info("Next-Prompt native post_llm_call registered pid=%d",os.getpid())
