@@ -23,8 +23,14 @@ def register(ctx):
     def generate(session_id, expected_user, expected_assistant, expected_row, dialogue):
         if unloaded or not enabled(home):
             return
-        pair = _current_pair(local_rows(home, session_id))
-        if not pair or pair[0].get("id") != expected_row or pair[0]["content"] != expected_user or pair[1]["content"] != expected_assistant:
+        from time import sleep
+        pair = None
+        for _ in range(5):
+            pair = _current_pair(local_rows(home,session_id))
+            if pair and str(pair[0].get("id")) == str(expected_row):
+                break
+            sleep(0.1)
+        if not pair or str(pair[0].get("id")) != str(expected_row) or pair[0]["content"] != expected_user or pair[1]["content"] != expected_assistant:
             return
         generation = claim(home, session_id, pair[1])
         if generation is None:
@@ -53,7 +59,18 @@ def register(ctx):
         dialogue = bounded_dialogue(history,answer,current)
         raw = next((m for m in reversed(history[-20:]) if m.get("role") == "user"),None)
         row_id = (raw or {}).get("_row_id") or (raw or {}).get("id")
-        if not session or dialogue is None or not row_id:
+        if not session or dialogue is None:
+            return
+        if not row_id:
+            # The native turn lease is still held at post_llm_call. Read only
+            # the exact latest durable user boundary; never invent a row ID.
+            from services.context_aware_next_prompt import is_machine_row
+            current_row = next((item for item in reversed(local_rows(home, session))
+                                if item.get("role") == "user"),None)
+            if not current_row or is_machine_row(current_row) or current_row.get("content") != current:
+                return
+            row_id = current_row.get("id")
+        if not row_id:
             return
         # Native persistence is authoritative: no caller language/role-only inference.
         spawn_context_thread(generate,name="context-aware-next-prompt",
