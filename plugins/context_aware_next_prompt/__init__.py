@@ -1,10 +1,22 @@
 """Native optional Next-Prompt hook adapted from soymarketing v0.3.0 (MIT)."""
 from pathlib import Path
 import logging
+import os
 
 from agent.memory_provider import spawn_context_thread
 
 _log = logging.getLogger(__name__)
+
+
+def _eligible_native_platform(platform):
+    # Canonical desktop gateway turns use Platform.LOCAL, not the UI's
+    # historical "desktop" transcript source. The signed hosted post-commit
+    # adapter owns scoped cloud generation; do not invoke its native hook too.
+    return platform in {"local","desktop","tui"} and not (
+        os.environ.get("HERMES_STATE_BACKEND","").lower()=="postgresql"
+        or os.environ.get("SEMANTIER_STORAGE_BACKEND","").lower()=="postgresql"
+        or os.environ.get("SEMANTIER_HOSTED_CORE_EXECUTION")=="1"
+    )
 
 
 def register(ctx):
@@ -47,7 +59,7 @@ def register(ctx):
             finish(home,generation,None)
 
     def post(**kwargs):
-        if unloaded or kwargs.get("completed_success") is not True or (kwargs.get("platform") or "") not in {"desktop","api_server","tui",""}:
+        if unloaded or kwargs.get("completed_success") is not True or not _eligible_native_platform(kwargs.get("platform")):
             return
         author = kwargs.get("turn_author") or {}
         if author.get("is_bot") or str(author.get("id","")).startswith("bot:"):
