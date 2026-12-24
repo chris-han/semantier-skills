@@ -20,10 +20,10 @@ def _eligible_native_platform(platform):
 
 
 def register(ctx):
-    from agents.context_aware_next_prompt import (
-        claim, finish, enabled, local_rows, _current_pair, _key, model_messages,
+    from .native import (
+        claim, finish, native_enabled as enabled, local_rows, _current_pair, _key,
+        model_messages, bounded_dialogue, parse_suggestion, is_machine_row,
     )
-    from services.context_aware_next_prompt import bounded_dialogue, parse_suggestion
     from hermes_constants import get_hermes_home
 
     home = Path(get_hermes_home()).resolve()
@@ -76,7 +76,6 @@ def register(ctx):
         if not row_id:
             # The native turn lease is still held at post_llm_call. Read only
             # the exact latest durable user boundary; never invent a row ID.
-            from services.context_aware_next_prompt import is_machine_row
             current_row = next((item for item in reversed(local_rows(home, session))
                                 if item.get("role") == "user"),None)
             if not current_row or is_machine_row(current_row) or current_row.get("content") != current:
