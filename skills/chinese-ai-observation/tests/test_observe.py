@@ -326,6 +326,7 @@ def test_action_has_at_most_one_effect(site, tmp_path, monkeypatch, capsys, flow
         data = json.loads((tmp_path / second["observation"]).read_text())
         assert data["answer"] == "Answer\n正文"
         assert data["answer_sha256"] == observe.fingerprint(data["answer"])
+        assert data["turn_sha256"] == observe.fingerprint("\n".join(data[k] for k in ("conversation", "user_turn", "assistant_turn")))
         if flow == "verified":
             assert data["verification_seen_at"].endswith("+00:00")
             assert not reopened

@@ -802,8 +802,7 @@ def observe(request, page, cdp, click_at_xy):
                 return report("interrupted", "answer_changed")
             current["panelUnavailable"] = not current["panel"]
             state = current
-        if site == "doubao":
-            record["turn_sha256"] = pair_digest(binding)
+        record["turn_sha256"] = pair_digest(binding)
         answer = lines(state["turns"][-1]["text"])
         if prior:
             if (
