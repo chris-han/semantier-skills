@@ -2,6 +2,45 @@
   "source": "static-index",
   "skills": [
     {
+      "id": "chris-han/semantier-skills/plugins/geo_journey",
+      "source": "custom-marketplace",
+      "path": "plugins/geo_journey",
+      "version": "0.1.1",
+      "package_ref": "166ee7ad850044a7e400847a784659a18159b554",
+      "content_hash": "sha256:074c1bb6725eff728c2ce2a2eea9d6cd532c0a25cf257210b5079b03a5b6d900",
+      "name": "geo_journey",
+      "type": "plugin",
+      "repo": "https://github.com/chris-han/semantier-skills",
+      "author": "Semantier",
+      "category": "Business",
+      "description": "Review signed brand observations and prepare internal drafts.",
+      "tags": [
+        "GEO"
+      ],
+      "application": {
+        "routes": [
+          "/geo"
+        ],
+        "roles": [
+          "owner"
+        ],
+        "operations": [
+          "geo.read",
+          "geo.review"
+        ]
+      },
+      "approved_releases": [
+        {
+          "id": "chris-han/semantier-skills/plugins/geo_journey",
+          "source": "custom-marketplace",
+          "path": "plugins/geo_journey",
+          "version": "0.1.0",
+          "package_ref": "c31791b76d70b15a1df12b7b54bac743fdf2770b",
+          "content_hash": "sha256:1e8abb2c72cf73fde379ac1faf871285bbcece37ce224fc808502ff4b8564dba"
+        }
+      ]
+    },
+    {
       "id": "chris-han/semantier-skills/plugins/ma_due_diligence",
       "name": "ma_due_diligence",
       "version": "0.1.0",
