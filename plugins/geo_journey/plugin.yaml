@@ -1,0 +1,22 @@
+name: geo_journey
+display_name: GEO Brand Optimization
+version: "0.1.0"
+manifest_version: 2
+api_version: 1
+description: Review signed project observations and retain internal drafts and reports.
+author: Semantier
+kind: standalone
+platforms: [linux, macos, windows]
+platform_compatibility: [api_server, desktop]
+provides_hooks: []
+provides_tools: []
+exact_market_release: true
+operations: [geo.read, geo.review]
+renderer_module:
+  path: desktop/plugin.js
+  sha256: 312f32c1854310d47ebdcb1d29ccb4eba78b3f6816e4f4fe0b5e2cdd97feb20e
+  sdk_contract: hermes.plugin-sdk.v1
+  labels:
+    en: GEO Brand Optimization
+    zh: GEO 品牌优化
+  routes: [/geo]
