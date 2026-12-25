@@ -1,6 +1,6 @@
 name: geo_journey
 display_name: GEO Brand Optimization
-version: "0.1.0"
+version: "0.1.1"
 manifest_version: 2
 api_version: 1
 description: Review signed project observations and retain internal drafts and reports.
@@ -14,7 +14,7 @@ exact_market_release: true
 operations: [geo.read, geo.review]
 renderer_module:
   path: desktop/plugin.js
-  sha256: 312f32c1854310d47ebdcb1d29ccb4eba78b3f6816e4f4fe0b5e2cdd97feb20e
+  sha256: 145ce24f519b50c554b9d04cae2fa7c2a1f7f1bcb27e48acef85879a58de0984
   sdk_contract: hermes.plugin-sdk.v1
   labels:
     en: GEO Brand Optimization
