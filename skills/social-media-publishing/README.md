@@ -4,6 +4,9 @@ Channel-neutral skill and a WeChat Official Account procedure. It is meant
 for the existing General Chat or Side Chat tool selection. GEO may later
 consume the same skill and receipt; no GEO route or independent agent.
 
+See [SKILL.md](SKILL.md) for the agent procedure. Publication of this
+DEVELOPMENT source candidate through Semantier Official remains unverified.
+
 ## WeChat Word import
 
 1. In the current native Embedded Browser, confirm the user-authorized

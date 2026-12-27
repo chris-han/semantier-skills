@@ -10,4 +10,6 @@ Source: Semantier Runtime canonical/00-semantic-categories.md §0 and docs/canon
 
 The existing machine identifier semantier--reasoning-triage is retained to avoid needless package churn; the display title and substantive scope are broadened.
 
+See [SKILL.md](SKILL.md) for the agent procedure. Publication through Semantier Official remains unverified.
+
 Validation: source candidate only; no claim of signed marketplace availability, installed Windows use, DLM qualification or RulePlan compiler execution. Qualify formation quality and application routing separately when a measured decision warrants it.
