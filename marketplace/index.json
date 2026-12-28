@@ -342,6 +342,35 @@
       "license": "MIT",
       "package_ref": "b13c3862035d60bb7b5291ee261f76c35a47f796",
       "content_hash": "sha256:0d7786be2afbf79a444e9232a9bdcf8720bc6c92e80a13666f061db051469294"
+    },
+    {
+      "id": "chris-han/semantier-skills/plugins/geo_journey",
+      "source": "custom-marketplace",
+      "path": "plugins/geo_journey",
+      "version": "0.1.2",
+      "package_ref": "16e3aba2f43d8f99f0b8cf74dba045c598832a12",
+      "content_hash": "sha256:4b116209d971d42d19a9c07b64a8c7751720511d85199e9b21a6320caf945743",
+      "name": "geo_journey",
+      "type": "plugin",
+      "repo": "https://github.com/chris-han/semantier-skills",
+      "author": "Semantier",
+      "category": "Business",
+      "description": "Review signed brand observations and prepare internal drafts.",
+      "tags": [
+        "GEO"
+      ],
+      "application": {
+        "routes": [
+          "/geo"
+        ],
+        "roles": [
+          "owner"
+        ],
+        "operations": [
+          "geo.read",
+          "geo.review"
+        ]
+      }
     }
   ],
   "agent_profiles": [
