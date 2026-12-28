@@ -14,7 +14,7 @@ exact_market_release: true
 operations: [geo.read, geo.review]
 renderer_module:
   path: desktop/plugin.js
-  sha256: 99dd7958fccf107c857f6ed49dff3eb7476432474bf57e6b861d501c7b750e28
+  sha256: 08d38a3af4c861a96ec5f5eac15c205c220b6580abdbba5bb649ff31c04d797e
   sdk_contract: hermes.plugin-sdk.v1
   labels:
     en: GEO Brand Optimization
