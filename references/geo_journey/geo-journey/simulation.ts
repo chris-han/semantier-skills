@@ -44,4 +44,3 @@ service.observeCockpit(()=>{for(const p of ['A','B'] as const)checkpoint(p)})
 const deferred=load<Project|null>('virtual-reopen',null)
 if(deferred){save('virtual-reopen',null);advance(deferred);advance(deferred)}
 export const offlineOperations=async()=>({...native,createOperationsPreviewService:()=>service})
-

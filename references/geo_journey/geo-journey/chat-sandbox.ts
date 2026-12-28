@@ -61,4 +61,3 @@ window.fetch=async(input,init)=>{
   }
   return json({detail:'preview only; no external side effects'},403)
 }
-

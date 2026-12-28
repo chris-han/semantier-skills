@@ -128,5 +128,3 @@ export function GeoJourney({navigate}:{navigate:(href:string)=>void}){
     </div>
   </>
 }
-
-
