@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "./*.ts",
+    "./*.tsx",
+    "../../src/types/*.d.ts",
+    "../shared/desktop.d.ts",
+    "../../src/router.tsx"
+  ]
+}

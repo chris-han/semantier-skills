@@ -1,0 +1,1 @@
+Historical GEO UX preview sources and screenshot evidence, transferred byte-for-byte from Workspace 9d63fb74. These are retained design references, not platform routes or a supported install path. The standalone package owns the current production renderer.
