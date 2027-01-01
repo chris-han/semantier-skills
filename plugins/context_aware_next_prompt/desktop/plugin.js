@@ -96,7 +96,10 @@ export default {
     const unbind = [
       host.state.focusedStoredSessionId.listen(changed),
       host.state.focusedSessionId.listen(changed),
-      host.state.focusedSessionOwner.listen(changed),
+      host.state.focusedSessionOwner.listen((next, previous) => {
+        if (next && previous && next.connectionId === previous.connectionId && next.profile === previous.profile) return
+        changed()
+      }),
       host.state.busy.listen(changed),
       host.state.model.listen(modelChanged)
     ]
