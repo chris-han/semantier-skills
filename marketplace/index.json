@@ -340,8 +340,8 @@
       "homepage": "https://github.com/chris-han/semantier-skills/tree/main/plugins/context_aware_next_prompt",
       "repo": "https://github.com/chris-han/semantier-skills",
       "license": "MIT",
-      "package_ref": "b13c3862035d60bb7b5291ee261f76c35a47f796",
-      "content_hash": "sha256:0d7786be2afbf79a444e9232a9bdcf8720bc6c92e80a13666f061db051469294"
+      "package_ref": "fdb850af169557b5480b105a3bbca9af52ec6017",
+      "content_hash": "sha256:43f43fa36c58de1fe1e85826c3d7f9f7b65a58e930cee7cef61ecac14b3dc6ef"
     }
   ],
   "agent_profiles": [
